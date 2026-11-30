@@ -87,9 +87,10 @@
 
   <div class="card gate hide" id="gateLogin">
     <h2>請先登入</h2>
-    <p>用 LINE 或 Google 登入（帳號由喵爸開通）</p>
+    <p>用 LINE 登入（帳號由喵爸開通）</p>
     <div data-line-login></div>
     <button class="btn-google" id="googleBtn" type="button">使用 Google 登入</button>
+<script>/* 2026-11-30 只用 LINE 登入：Google 鈕只在網址加 ?google=1 才出現（喵爸救急後門） */(function(){var b=document.getElementById('googleBtn');if(!b)return;try{if(/[?&]google=1(&|$)/.test(location.search))sessionStorage.setItem('line-login-google','1');if(sessionStorage.getItem('line-login-google')==='1')return;}catch(e){}b.setAttribute('data-google-hidden','1');b.style.setProperty('display','none','important');})();</script>
   </div>
 
   <div class="card gate hide" id="gateNoAccess">
