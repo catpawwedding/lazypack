@@ -1,6 +1,6 @@
 {
   "version": "2026-08-29",
-  "updated": "2026-11-01",
+  "updated": "2026-12-01",
   "note": "暗號唯一真相源。三邊共讀：寫稿 skill／本機 keyword_reply.py／雲端巡留言 routine。",
   "rules": [
     "🔴 不在這張表上、或 status != ready 的暗號，一律不准在第一則留言下——改兩行版（二選一問句＋補一刀）。",
@@ -437,9 +437,9 @@
       "asset": "https://pack.cathome.tw/qingpu/",
       "status": "ready",
       "verified": "2026-08-26",
-      "reply": null,
+      "reply": "給你🙌 空屋率到底怎麼算的，還有買之前該查的五件事：\nhttps://pack.cathome.tw/qingpu/\n先講一個最多人不知道的，內政部說的空屋是「11、12 月平均每月用電 60 度以下」，剛交屋還在裝潢的也被算進去\n在看哪一棟的，加 LINE 把社區名給我，我把成交紀錄跟同棟在賣的調出來：https://line.me/R/ti/p/@056ohivi",
       "reply_draft": "給你🙌 空屋率到底怎麼算的，還有買之前該查的五件事：\nhttps://pack.cathome.tw/qingpu/\n先講一個最多人不知道的，內政部說的空屋是「11、12 月平均每月用電 60 度以下」，剛交屋還在裝潢的也被算進去\n在看哪一棟的，加 LINE 把社區名給我，我把成交紀錄跟同棟在賣的調出來：https://line.me/R/ti/p/@056ohivi",
-      "approved": "2026-08-26 待軍師 Theo 審＋喵爸核准（核准前 reply 保持 null，機器人跳過）"
+      "approved": "2026-12-01 軍師 Theo 審過＋喵爸核准"
     },
     {
       "key": "總價",
@@ -562,9 +562,19 @@
       "asset": "https://pack.cathome.tw/zhuanzhi/",
       "status": "ready",
       "verified": "2026-10-02",
-      "reply": null,
-      "reply_approved": null,
-      "note": "reply 待喵爸核准；核准前機器人會跳過不回。受眾是增員（退伍軍人），不是買賣方。"
+      "reply": "給你🙌 退伍轉房仲前 90 天作戰手冊，適不適合先自己檢查一次：\nhttps://pack.cathome.tw/zhuanzhi/\n看完想聊的，加 LINE 跟我說你哪一年退（還沒退的講還差幾年）、現在在哪個縣市：https://line.me/R/ti/p/@056ohivi",
+      "reply_approved": "2026-12-01 軍師 Theo 審過＋喵爸核准"
+    },
+    {
+      "key": "退伍",
+      "type": "deliver",
+      "topic": "退伍金／月退扣房貸試算（軍人線）",
+      "promise": "退伍金或月退扣掉房貸，每個月還剩多少",
+      "asset": "https://tools.cathome.tw/veteran-loan",
+      "status": "ready",
+      "verified": "2026-12-01",
+      "reply": "給你🙌 退伍金或月退，扣掉房貸每個月還剩多少，這個試算一次算給你看：\nhttps://tools.cathome.tw/veteran-loan\n算完不確定怎麼排的，加 LINE 把退伍年份跟想買的總價給我，我幫你一起看：https://line.me/R/ti/p/@056ohivi",
+      "approved": "2026-12-01 軍師 Theo 審過＋喵爸核准"
     }
   ]
 }
