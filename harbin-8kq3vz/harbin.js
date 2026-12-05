@@ -1943,6 +1943,7 @@ var R_D4D = [
   function autoMap(x) {
     if (!x.map && (x.cn || x.ll)) x.map = { cn: x.cn, q: x.cn, ll: x.ll, city: x.city };
   }
+  function spanOK(pts) { for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) if (meters(pts[i].ll, pts[j].ll) > 8000) return false; return true; }
   function cardNum(n) { return el('span', 'cnum', String(n)); }
 
   function addNav(box, p) {
@@ -2010,7 +2011,7 @@ var R_D4D = [
     day.items.forEach(function (it, i) {
       if (it.head) {
         tl.appendChild(el('div', 'tl-head', it.head));
-        if (mapAt[i]) {
+        if (mapAt[i] && spanOK(mapAt[i].idx.map(function (j) { return day.items[j]; }))) {
           var gp = mapAt[i].idx.map(function (j) { return day.items[j]; });
           var mw = el('div', 'tl-map'); mw.appendChild(buildMiniMap(gp, BASES[gp[0].base || day.base], false)); tl.appendChild(mw);
         }
@@ -2057,7 +2058,7 @@ var R_D4D = [
         ord.forEach(function (x, k) { x.num = k + 1; x._id = 'p' + (++uid); });
         noLL.forEach(function (x) { x.num = 0; x._id = 'p' + (++uid); });
         c.appendChild(el('div', 'spotlabel', it.spotsLabel || '👇 一家一家看（每家都有地圖和介紹）'));
-        if (ord.length >= 2) c.appendChild(buildMiniMap(ord, anc, true));
+        if (ord.length >= 2 && spanOK(ord)) c.appendChild(buildMiniMap(ord, anc, true));
         var all2 = ord.concat(noLL);
         var sw = makeSwipe('spots', '👉 左右滑看 ' + all2.length + ' 家');
         all2.forEach(function (s) { sw.sc.appendChild(buildSpot(s, day)); });
