@@ -1319,6 +1319,15 @@ var R_D4D = [
     { when: '12/28～12/31（4 晚）', name: '哈爾濱、虎峰嶺／亞布力、雪鄉、哈爾濱', addr: '行程圖沒寫住哪幾家，以領隊通知為準', note: '雪鄉那晚通常是東北火炕民宿，看第 4 天（12/30）那頁的說明。' },
     R_HOTELS_GZ[1]
   ].map(function (h) { if (!h.map && (h.ll || h.cn)) h.map = { cn: h.cn, q: h.cn, ll: h.ll }; return h; });
+  var WEAR = {
+    d0: '廣州約 15～20°C，薄外套就好。🔴 羽絨外套、毛帽、手套放「隨身行李」，不要托運，明天一落地就要穿。',
+    d1: '哈爾濱白天約 -15°C、晚上 -25°C。三層全套＋雪靴，在飛機上就換好再下機。逛中央大街前先貼暖暖包。',
+    d2: '山區白天約 -15～-20°C、晚上 -25°C 以下。全套＋雪褲（虎峰嶺雪地、坐雪圈會濕），手套帶防水的。',
+    d3: '整趟最冷之一：雪鄉晚上可能零下 30 度以下。全部穿上、暖暖包貼背後和腳底、手機放貼身口袋。火炕民宿晚上很熱，睡覺換薄的。',
+    d4: '白天亞布力雪地，晚上冰雪大世界在戶外站好幾小時等跨年＝整趟最冷的一晚。所有東西都穿上，多帶 2～3 包暖暖包。',
+    d5: '哈爾濱約 -15～-25°C，白天逛街照樣全套。晚上機場報到前，把雪褲、雪靴收進托運，身上留羽絨外套。',
+    d6: '廣州約 15～20°C，換回薄外套。'
+  };
   var CHECKS = R_CHECKS, APPS = R_APPS, TIPS = R_TIPS, SOS = R_SOS, LINKS = R_LINKS;
   var BOOKINGS = [], SHARED = [], NOAPPS = [];
   var INTRO = {};
@@ -1990,6 +1999,13 @@ var R_D4D = [
       var p2 = el('p'); p2.appendChild(el('span', 'k free', '自由時間')); p2.appendChild(txt(day.free)); fx.appendChild(p2);
       head.appendChild(fx);
     }
+    if (WEAR[day.id]) {
+      var wr = el('div', 'wear');
+      wr.appendChild(el('span', 'wt', '🧥 今天怎麼穿'));
+      wr.appendChild(txt(WEAR[day.id] + ' '));
+      wr.appendChild(link('看穿著重點 →', '#warm'));
+      head.appendChild(wr);
+    }
     wrap.appendChild(head);
     var tl = el('div', 'timeline');
     // 同一個小標題底下、有座標的點 ≥ 2 個 → 小標題下面放一張小地圖，卡片標上同樣的編號
@@ -2215,7 +2231,7 @@ var R_D4D = [
   var OPEN_KEY = 'harbin2026-open';
   var openState = (function () { try { return JSON.parse(lsGet(OPEN_KEY) || '{}') || {}; } catch (e) { return {}; } })();
   function saveOpen() { lsSet(OPEN_KEY, JSON.stringify(openState)); }
-  function defaultOpen(id) { return idx < 0 && id === 'prep'; }
+  function defaultOpen(id) { return id === 'warm' || (idx < 0 && id === 'prep'); }
   var sections = [].slice.call(document.querySelectorAll('section[id]:not(.nofold)'));
   function setOpen(sec, open, remember) {
     sec.classList.toggle('collapsed', !open);

@@ -50,6 +50,7 @@ h1,h2,h3{font-weight:700}
 .count .n{font-size:30px;line-height:1;margin:0 4px;vertical-align:-3px}
 .status-sub{margin:10px 0 0;font-size:17px;color:var(--sub)}
 .status-sub a{white-space:nowrap}
+.coldtip{display:block;margin:12px 0 0;background:#E4EEF8;border:2px solid #2463A6;color:#184B82!important;border-radius:12px;padding:8px 10px;font-weight:700;text-decoration:none;font-size:18px}
 
 /* ---------- 卡片、區塊 ---------- */
 section{margin-top:30px;scroll-margin-top:70px}
@@ -89,6 +90,23 @@ section{margin-top:30px;scroll-margin-top:70px}
 .daytabs button[aria-selected="true"] .d{color:#DCEBF8}
 .daytabs button .today{display:block;font-size:15px;margin-top:1px}
 .daypanel{animation:fadeUp .3s ease-out}
+.wearcard{margin-bottom:12px}
+.w-h{font-size:20px;margin:0 0 8px}
+table.temps{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+table.temps th{text-align:left;color:var(--sub);font-weight:600;padding:4px 6px;border-bottom:2px solid var(--line)}
+table.temps td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.temps td:first-child{font-weight:700}
+table.temps tr.mild td{background:#FFF7E6}
+table.temps tr.cold td{background:#E6F0FA}
+table.temps tr.cold td:nth-child(n+2){color:#184B82;font-weight:700}
+.layer{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.layer:last-of-type{border-bottom:0}
+.ln{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sea);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+ul.wearlist{margin:0;padding-left:22px}
+ul.wearlist li{margin:4px 0}
+.wear{margin:10px 0 0;background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:17px;line-height:1.55}
+.wear .wt{display:inline-block;background:var(--sun);color:#fff;border-radius:6px;padding:0 8px;font-size:15px;font-weight:700;margin-right:6px}
+.wear a{white-space:nowrap}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .dayhead{background:linear-gradient(135deg,#2463A6,#3B7FC4);color:#fff;border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
 .dayhead h3{font-size:23px;margin:0;line-height:1.35}
@@ -328,10 +346,10 @@ html.bigtext .fontbtn{background:var(--sea);color:#fff;border-color:var(--sea)}
     <button class="fontbtn" id="fontbtn" type="button" aria-label="字放大">A＋</button>
     <nav class="menu" id="menu" aria-label="跳到">
       <a href="#days">每日行程</a>
+      <a href="#warm">🧥 穿著</a>
       <a href="#prep">待辦</a>
       <a href="#basic">航班</a>
       <a href="#hotels-sec">住宿</a>
-      <a href="#warm">禦寒</a>
       <a href="#apps">App</a>
       <a href="#tips">提醒</a>
       <a href="#sos">緊急</a>
@@ -397,6 +415,7 @@ html.bigtext .fontbtn{background:var(--sea);color:#fff;border-color:var(--sea)}
       <p class="date">2026/12/27（日）～ 2027/1/2（六）</p>
       <p class="who">廣州轉機・冰雪大世界跨年・中國雪鄉</p>
       <div id="status"><span class="count">行程載入中…</span></div>
+      <a class="coldtip" href="#warm">🧥 最冷零下 30 度，先看「低溫穿著」→</a>
     </div>
   </div>
 
@@ -405,6 +424,64 @@ html.bigtext .fontbtn{background:var(--sea);color:#fff;border-color:var(--sea)}
     <p class="sec-sub">點上面的日期切換。大陸跟台灣<b>同一個時區</b>，不用調時間。團體行程以領隊當天通知為準。<span class="tg must" style="vertical-align:1px">必去</span> 是這趟最不能錯過的。</p>
     <div class="daytabs" id="daytabs" role="tablist" aria-label="選日期"></div>
     <div id="daypanel"></div>
+  </section>
+
+  <section id="warm">
+    <div class="sec-h"><h2>🧥 低溫穿著（這趟最重要）</h2></div>
+    <p class="sec-sub">台灣最冷的寒流大概 10 度，這趟最冷是<b>零下 30 度</b>，差了 40 度。穿錯不是「有點冷」，是凍傷、手機關機、玩不下去。下面照「去哪、穿什麼、怎麼穿」排好。</p>
+    <div class="card wearcard">
+      <h3 class="w-h">🌡 每一站有多冷（往年同期，出發前 3 天再看預報）</h3>
+      <table class="temps">
+        <tr><th>地方</th><th>白天</th><th>晚上</th></tr>
+        <tr class="mild"><td>廣州（12/27、1/2）</td><td>約 15～20°C</td><td>約 10～13°C</td></tr>
+        <tr><td>哈爾濱市區</td><td>約 -12～-18°C</td><td>約 -22～-27°C</td></tr>
+        <tr class="cold"><td>橫道河子、虎峰嶺、亞布力（山區）</td><td>約 -15～-20°C</td><td>約 -25～-30°C</td></tr>
+        <tr class="cold"><td>中國雪鄉（最冷）</td><td>約 -15～-22°C</td><td>約 -28～-35°C</td></tr>
+        <tr class="cold"><td>冰雪大世界跨年夜（站在戶外好幾個小時）</td><td colspan="2">約 -22～-28°C，風一吹體感再低 5～10 度</td></tr>
+      </table>
+      <p class="muted" style="margin:6px 0 0">溫度是往年經驗的大約範圍，不是預報。<a href="https://www.weather.com.cn/weather/101050101.shtml" target="_blank" rel="noopener">看哈爾濱 7 天預報</a></p>
+    </div>
+
+    <div class="card wearcard">
+      <h3 class="w-h">🧅 怎麼穿：洋蔥式三層，從裡到外</h3>
+      <div class="layer"><span class="ln">1</span><div><b>貼身：發熱衣＋發熱褲</b><br>羊毛或刷毛材質。<b>不要穿純棉</b>，棉會吸汗，汗一冷就變冰貼在身上。</div></div>
+      <div class="layer"><span class="ln">2</span><div><b>中層：刷毛外套、毛衣或羽絨背心</b><br>負責保暖。室內暖氣很強（20 幾度），這層要好穿脫。</div></div>
+      <div class="layer"><span class="ln">3</span><div><b>外層：長版羽絨外套＋雪褲</b><br>負責擋風。外套要<b>蓋過屁股、有帽子、拉鍊拉到下巴</b>；下身穿雪褲或鋪棉褲，雪地坐雪圈、跌倒都不會濕。</div></div>
+      <h3 class="w-h" style="margin-top:14px">🎯 最容易凍傷的四個地方</h3>
+      <ul class="wearlist">
+        <li><b>頭、耳朵</b>：毛帽要整個蓋住耳朵，再加脖圍。耳朵是最先凍痛的地方。</li>
+        <li><b>臉</b>：口罩或拉高脖圍擋住口鼻，吸進去的空氣比較不刺；雪地加太陽眼鏡防反光。</li>
+        <li><b>手</b>：兩層手套。裡面一層薄的觸控手套，外面一層防水厚手套；拍照只脫外層，手不要直接碰到零下 20 度。</li>
+        <li><b>腳</b>：厚羊毛襪＋防水防滑雪靴，鞋子大半號好穿兩雙襪。腳底可以貼鞋墊式暖暖包。球鞋在結冰的路上一定滑，至少買一副鞋底冰爪。</li>
+      </ul>
+    </div>
+
+    <div class="card wearcard">
+      <h3 class="w-h">⚠️ 三個最常犯的錯</h3>
+      <ul class="wearlist">
+        <li><b>羽絨外套跟雪靴托運了</b>：12/28 從廣州飛，11:55 落地哈爾濱，一出機場就是零下十幾度。<b>羽絨外套、毛帽、手套要放隨身行李</b>，在飛機上或下飛機前就換好。廣州那晚 15 度，穿薄外套就好。</li>
+        <li><b>進室內不脫</b>：餐廳、車上、飯店暖氣都 20 幾度，穿著羽絨衣一定流汗，汗濕了再出門會冷到發抖。<b>一進門就脫外套、帽子</b>，出門前再全部穿回去。</li>
+        <li><b>冰雪大世界穿太少</b>：跨年夜會在戶外站好幾個小時等倒數，是整趟最冷的一晚。所有東西都穿上，暖暖包貼背後和肚子（隔一層衣服，別直接貼皮膚），多帶兩包手握的。</li>
+      </ul>
+    </div>
+
+    <div class="card wearcard">
+      <h3 class="w-h">🆘 凍傷前兆：看到就要進室內</h3>
+      <ul class="wearlist">
+        <li>手指、腳趾、耳朵、鼻尖<b>從痛變成麻、沒感覺</b>，或皮膚變白、變蠟黃色</li>
+        <li>一直發抖停不下來、講話變慢、反應變鈍（失溫）</li>
+      </ul>
+      <p style="margin:6px 0 0"><b>處理</b>：馬上進有暖氣的地方，用自己的體溫或溫水（不要熱水）慢慢回溫。<b>不要用雪搓、不要用力揉、不要直接靠暖氣或火烤</b>，會傷得更重。起水泡、一直沒恢復知覺就找領隊去看醫生。</p>
+    </div>
+
+    <div class="card wearcard">
+      <h3 class="w-h">🧳 回程換裝</h3>
+      <p style="margin:0">1/1 晚上在哈爾濱機場報到前，把雪褲、雪靴這些厚的收進托運行李，身上留羽絨外套就好；凌晨到廣州大約 10 度出頭，1/2 白天 15～20 度。</p>
+    </div>
+
+    <h3 class="w-h" style="margin:16px 0 8px">✅ 裝備打勾清單</h3>
+    <p class="sec-sub" style="margin-top:0">打勾只存在你自己的手機。</p>
+    <div class="card" id="warmList"></div>
   </section>
 
   <section id="prep">
@@ -468,11 +545,6 @@ html.bigtext .fontbtn{background:var(--sea);color:#fff;border-color:var(--sea)}
     <div class="card" id="hotels"></div>
   </section>
 
-  <section id="warm">
-    <div class="sec-h"><h2>🧣 禦寒裝備</h2></div>
-    <p class="sec-sub">哈爾濱、雪鄉 12 月底白天零下十幾度、晚上可以到零下二、三十度。照這張清單帶，打勾一樣只存在你自己的手機。</p>
-    <div class="card" id="warmList"></div>
-  </section>
 
   <section id="apps">
     <div class="sec-h"><h2>📱 要裝的 App</h2></div>
@@ -507,6 +579,6 @@ html.bigtext .fontbtn{background:var(--sea);color:#fff;border-color:var(--sea)}
     中壢專業房仲喵爸 整理
   </footer>
 </div>
-<script src="harbin.js?v=20261205b"></script>
+<script src="harbin.js?v=20261205c"></script>
 </body>
 </html>
