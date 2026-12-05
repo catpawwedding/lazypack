@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>哈爾濱・雪鄉 12/27–1/2｜東北冰雪 7 天</title>
+<meta property="og:title" content="哈爾濱・雪鄉 12/27–1/2｜東北冰雪行程">
+<meta property="og:description" content="每天行程、景點美食、高德地圖導航、禦寒清單、出發前要先辦的事，全在這頁。">
+<meta name="theme-color" content="#2463A6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%2210%22 fill=%22%232463A6%22/%3E%3Cpath d=%22M20 7v26M9 13.5l22 13M9 26.5l22-13%22 stroke=%22%23fff%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#F1F5FA; --card:#FFFFFF; --ink:#16283A; --sub:#5A6B7C; --line:#DDE5EC;
+  --sea:#2463A6; --sea-d:#184B82; --sea-l:#E4EEF8;
+  --sun:#D63B2F; --sun-l:#FBE6E3;
+  --sand:#F2C14E; --sand-l:#FCF4DE;
+  --pine:#15936F; --pine-l:#E1F4EC;
+  --plum:#7559C2; --plum-l:#EEE9FA;
+  --grey-l:#EEF1F4;
+  --r:16px; --sh:0 1px 2px rgba(16,40,64,.06),0 6px 18px rgba(16,40,64,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+a{color:var(--sea-d);text-decoration-thickness:1.5px;text-underline-offset:3px}
+b,strong{font-weight:700}
+h1,h2,h3{font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+
+/* ---------- 頂端固定選單 ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(16,40,64,.05)}
+.topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 16px}
+.brand{flex:none;display:flex;align-items:center;gap:6px;text-decoration:none;font-size:19px;font-weight:700;color:var(--ink);white-space:nowrap}
+.brand svg{width:28px;height:28px}
+.menu{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:none;text-decoration:none;border-radius:999px;padding:4px 12px;font-size:17px;background:var(--grey-l);color:var(--ink);white-space:nowrap}
+.menu a.on{background:var(--sea);color:#fff}
+
+/* ---------- 首頁插圖 ---------- */
+.hero{margin-top:16px;border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--sh)}
+.hero svg{display:block;width:100%;height:auto}
+.hero-txt{padding:14px 18px 18px;text-align:center}
+.hero h1{font-size:32px;line-height:1.25;margin:0;letter-spacing:1px}
+.hero .date{margin:2px 0 0;color:var(--sub);font-size:18px}
+.hero .who{margin:2px 0 12px;font-size:18px}
+.count{display:inline-block;background:var(--sun);color:#fff;border-radius:999px;padding:6px 22px;font-size:20px;font-weight:700}
+.count .n{font-size:30px;line-height:1;margin:0 4px;vertical-align:-3px}
+.status-sub{margin:10px 0 0;font-size:17px;color:var(--sub)}
+.status-sub a{white-space:nowrap}
+
+/* ---------- 卡片、區塊 ---------- */
+section{margin-top:30px;scroll-margin-top:70px}
+.sec-h{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.sec-h h2{font-size:24px;margin:0;line-height:1.3}
+.dot{flex:none;width:6px;height:22px;border-radius:3px;background:var(--sun)}
+.dot.y{background:var(--sand)}.dot.w{background:var(--sea)}.dot.g{background:var(--pine)}
+.sec-sub{color:var(--sub);margin:0 0 12px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:10px 0;box-shadow:var(--sh)}
+.muted{color:var(--sub);font-size:17px}
+
+/* 航班卡片 */
+.flights{display:grid;gap:12px}
+.flight{position:relative;padding:14px 16px 14px;overflow:hidden;border-top:5px solid var(--sea)}
+.flight.back{border-top-color:var(--sun)}
+.flight .lab{display:inline-block;background:var(--sea-l);color:var(--sea-d);border-radius:999px;padding:0 12px;font-size:16px;font-weight:700}
+.flight.back .lab{background:var(--sun-l);color:#B9461B}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:10px 0 6px;text-align:center}
+.route .t{font-size:30px;line-height:1.1;font-weight:700}
+.route .p{font-size:16px;color:var(--sub)}
+.route svg{width:56px;height:28px}
+.flight .no{font-size:17px}
+.flight .note{font-size:16px;color:var(--sub);margin-top:6px;border-top:1px solid var(--line);padding-top:8px}
+
+/* 住宿 */
+.hotel{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start}
+.hotel+.hotel{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.hotel svg{width:48px;height:48px}
+.hotel .nm{font-size:20px;line-height:1.4;font-weight:700}
+
+/* ---------- 每日行程 ---------- */
+.daytabs{position:sticky;top:var(--topbar,58px);z-index:10;background:var(--bg);display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:4px -16px 12px;padding:10px 16px 8px}
+.daytabs button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 2px 5px;cursor:pointer;line-height:1.2;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 2px rgba(16,40,64,.06)}
+.daytabs button .d{display:block;font-size:13px;color:var(--sub)}
+.daytabs button .m{display:block;font-size:16px;font-weight:700;letter-spacing:-.3px}
+.daytabs button[aria-selected="true"]{background:var(--sea);border-color:var(--sea);color:#fff}
+.daytabs button[aria-selected="true"] .d{color:#DCEBF8}
+.daytabs button .today{display:block;font-size:15px;margin-top:1px}
+.daypanel{animation:fadeUp .3s ease-out}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dayhead{background:linear-gradient(135deg,#2463A6,#3B7FC4);color:#fff;border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.dayhead h3{font-size:23px;margin:0;line-height:1.35}
+.dayhead .stay{margin:2px 0 0;font-size:17px;color:#D7E8F7}
+.fix{margin:10px 0 0;font-size:17px;background:rgba(255,255,255,.12);border-radius:10px;padding:6px 10px}
+.fix p{margin:3px 0}
+.fix .k{display:inline-block;border-radius:6px;padding:0 6px;margin-right:6px;font-size:15px;background:#fff;color:var(--sea-d);font-weight:700}
+.fix .k.free{background:#BFF0DE;color:#0D6B50}
+
+.timeline{position:relative;margin:14px 0 0;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;border-left:2px solid #C8D5E1}
+.tl-item{position:relative;margin:0 0 12px}
+.tl-item::before{content:"";position:absolute;left:-24px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--sea);box-shadow:0 0 0 3px var(--bg)}
+.tl-item.must::before{background:var(--sun)}
+.tl-item.free::before{background:var(--pine)}
+.tl-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--sh)}
+.tl-item.must .tl-card{border-left:4px solid var(--sun)}
+.tl-time{display:inline-block;background:var(--sea-l);color:var(--sea-d);border-radius:6px;padding:0 8px;font-size:16px;font-weight:700;margin-bottom:4px}
+.tl-card h4{font-size:20px;font-weight:700;margin:0 0 4px;line-height:1.4}
+.tl-card p{margin:5px 0}
+.tl-head{position:relative;margin:18px 0 10px -26px;display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:3px 14px;font-size:17px;font-weight:700}
+
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 4px}
+.tg{display:inline-flex;align-items:center;font-size:15px;line-height:1.6;border-radius:6px;padding:0 8px;background:var(--grey-l);color:var(--ink);white-space:nowrap}
+.tg.must{background:var(--sun);color:#fff;font-weight:700}
+.tg.plane{background:var(--sun-l);color:#B9461B}
+.tg.subway,.tg.cable,.tg.train{background:var(--sea-l);color:var(--sea-d)}
+.tg.taxi,.tg.bus{background:var(--sand-l);color:#8A6300}
+.tg.walk{background:var(--pine-l);color:#0D6B50}
+.tg.free{background:var(--pine-l);color:#0D6B50}
+.tg.local{background:var(--plum-l);color:#5A3FA6}
+.tg.star{background:var(--sand-l);color:#8A6300}
+.tg.opt{background:var(--grey-l)}
+.distline{font-size:16px;color:var(--sub);margin:2px 0}
+.hours{font-size:16px;margin:2px 0}
+.sub{margin:8px 0 2px}
+.sublabel{font-size:16px;font-weight:700;color:var(--sub)}
+.sub ul{margin:2px 0 0;padding-left:20px}
+.sub li{margin:3px 0;font-size:18px}
+.tipline{background:var(--sand-l);border-radius:10px;padding:6px 10px;font-size:17px}
+.warn{background:var(--sun-l);border-radius:10px;padding:6px 10px;font-size:17px;color:#7A2E0E}
+ol.plain,ul.plain{margin:0;padding-left:22px}
+ol.plain li,ul.plain li{margin:6px 0}
+
+/* 一個點底下的小攤、小店：每一家都有自己的介紹和地圖 */
+.spotlabel{font-size:16px;font-weight:700;color:var(--sub);margin-top:12px}
+.spots{margin:6px 0 2px;display:grid;gap:8px}
+.spot{background:#F7FAFC;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.spot h5{margin:0 0 2px;font-size:18px;line-height:1.45}
+.spot p{margin:3px 0;font-size:17px}
+.spot .sub li{font-size:17px}
+.spot .btns{margin-top:6px}
+
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btns a{display:inline-flex;align-items:center;min-height:38px;padding:4px 12px;border-radius:10px;border:1px solid #B9D3EA;background:var(--sea-l);color:var(--sea-d);text-decoration:none;font-size:17px}
+.btns a.vid{background:var(--sand-l);border-color:#EBD59A;color:#7A5800}
+.btns a.art{background:var(--pine-l);border-color:#A9DCC7;color:#0D6B50}
+.btns a:active{transform:translateY(1px)}
+
+/* 待辦清單 */
+.progressbar{height:12px;border-radius:999px;overflow:hidden;background:#DCE5EE;margin:4px 0 2px}
+.progressbar i{display:block;height:100%;width:0;background:var(--pine);transition:width .4s}
+.progress{font-size:17px}
+.check{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.check:first-child{border-top:0}
+.check input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:2px 0 0;border:2px solid #9FB3C6;border-radius:7px;background:#fff;display:grid;place-content:center;cursor:pointer}
+.check input::after{content:"";width:12px;height:7px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-2px) scale(0);transition:transform .2s}
+.check input:checked{background:var(--pine);border-color:var(--pine)}
+.check input:checked::after{transform:rotate(-45deg) translate(1px,-2px) scale(1)}
+.check input:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.check h3{font-size:20px;margin:0 0 2px;line-height:1.45}
+.check.done h3 label{text-decoration:line-through;color:var(--sub)}
+.check p{margin:3px 0;font-size:17px}
+.tag{display:inline-block;font-size:15px;border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.tag.book{background:var(--sun);color:#fff}
+.tag.when{background:var(--sea-l);color:var(--sea-d)}
+details{margin-top:6px}
+summary{cursor:pointer;font-size:17px;color:var(--sea-d);text-decoration:underline;text-underline-offset:3px}
+ol.steps{margin:6px 0 0;padding-left:22px;font-size:17px}
+ol.steps li{margin:4px 0}
+.copy{background:var(--sand-l);border:1px dashed #C9A23C;border-radius:6px;padding:0 6px;font-size:17px;overflow-wrap:anywhere;cursor:pointer}
+.copy::after{content:" 📋";font-size:15px}
+.copy.copied{background:var(--pine-l)}
+.copy.copied::after{content:" 已複製";font-size:15px}
+.copy.manual::after{content:" 已選取，長按複製";font-size:15px}
+
+.row{padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:2px}
+.row h3{font-size:20px;margin:4px 0 2px;line-height:1.45}
+.row p{margin:4px 0;font-size:17px}
+.row .meta{font-size:16px;color:var(--sub)}
+.krs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{font-size:15px;border-radius:6px;padding:0 7px;white-space:nowrap;background:var(--grey-l);color:var(--ink)}
+.pill.must{background:var(--sun);color:#fff}
+.pill.app{background:var(--sea-l);color:var(--sea-d)}
+.pill.walk{background:var(--pine-l);color:#0D6B50}
+.pill.wait{background:var(--grey-l)}
+.tel a{font-size:20px}
+
+/* 折疊 */
+.sec-toggle{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;border:1px solid var(--line);border-radius:14px;padding:8px 44px 8px 12px;position:relative;background:var(--card);box-shadow:var(--sh)}
+.sec-toggle::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border-right:2.5px solid var(--sub);border-bottom:2.5px solid var(--sub);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+section.collapsed .sec-toggle::after{transform:translateY(-40%) rotate(-45deg)}
+section.collapsed>.secbody{display:none}
+section.collapsed{margin-top:12px}
+.foldbar{margin-top:30px;font-size:16px;color:var(--sub);text-align:center}
+.foldbar button{font:inherit;font-size:16px;margin-left:6px;padding:3px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+
+footer{margin-top:34px;color:var(--sub);font-size:16px;text-align:center}
+footer svg{display:block;width:120px;height:auto;margin:0 auto 6px}
+
+/* 插圖：浪慢慢動、燈一閃一閃 */
+.wave{animation:wave 4s ease-in-out infinite alternate}
+.twinkle{animation:twinkle 2.6s ease-in-out infinite}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-18px)}}
+.bob{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.drift{animation:drift 9s ease-in-out infinite alternate}
+.drift2{animation:drift 12s ease-in-out infinite alternate-reverse}
+.cablecar{animation:cable 7s ease-in-out infinite alternate}
+.gull{animation:gull 6s ease-in-out infinite alternate}
+.spin{animation:spin 20s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes drift{from{transform:translateX(-10px)}to{transform:translateX(14px)}}
+@keyframes cable{from{transform:translate(0,0)}to{transform:translate(120px,23.2px)}}
+@keyframes gull{0%{transform:translate(0,0)}50%{transform:translate(16px,-6px)}100%{transform:translate(30px,2px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero svg{background:#DCEBF7}
+.snow{animation:snow 7s linear infinite}
+.snow2{animation:snow 10s linear infinite;animation-delay:-4s}
+@keyframes snow{from{transform:translateY(-40px)}to{transform:translateY(220px)}}
+.glow{animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+
+
+
+
+
+/* 標題下的介紹按鈕 */
+.tags a.tg.art{background:var(--pine-l);color:#0D6B50;text-decoration:none;white-space:normal;line-height:1.4;padding:3px 9px;font-size:15px;border:1px solid #A9DCC7}
+/* 點餐小抄 */
+.od-menu{margin:4px 0 6px}
+.btns a.menu{background:#fff;border-color:#EBD59A;color:#7A5800;font-weight:700}
+.order{margin:8px 0 4px;background:var(--sand-l);border:1px dashed #C9A23C;border-radius:12px;padding:8px 10px}
+.order>summary.od-t{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;color:#7A5800;min-height:34px;text-decoration:none}
+.order>summary::-webkit-details-marker{display:none}
+.order>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2.5px solid #7A5800;border-bottom:2.5px solid #7A5800;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.order[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.od-tt{font-size:17px;white-space:nowrap}
+.od-tn{font-size:15px;font-weight:400;color:#8A6300}
+.od-hint{font-size:15px;color:#8A6300;margin:2px 0 4px}
+.od-row{display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;align-items:start;padding:8px 0;border-top:1px solid rgba(122,88,0,.15)}
+.od-pic{width:58px;height:58px;padding:0;border:0;border-radius:10px;overflow:hidden;background:#eee;cursor:pointer}
+.od-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.od-nopic{width:0}
+.od-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.od-cam{font-size:15px;text-decoration:none;background:#fff;border:1px solid #EBD59A;border-radius:999px;padding:1px 8px;color:#7A5800;white-space:nowrap}
+.bk-img{width:min(78vw,340px);height:min(58vw,250px);object-fit:cover;border-radius:16px;margin-bottom:6px}
+.bk-cr{font-size:14px;color:#8995A3;margin-bottom:12px}
+.tags a.tg.pic{background:#FCF4DE;color:#7A5800;border-color:#EBD59A}
+
+.od-kr{font:inherit;font-size:21px;font-weight:700;color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline dotted #C9A23C;text-underline-offset:4px}
+.od-zh{font-size:16px;color:var(--ink)}
+.od-l{min-width:0}
+.od-p{font-weight:700;color:#B9461B;font-size:17px;margin-top:1px}
+.od-note{grid-column:2/-1;font-size:15px;color:var(--sub);margin-top:2px}
+.od-how{font-size:16px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(122,88,0,.15)}
+.bigkr{position:fixed;inset:0;z-index:60;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.bigkr.on{display:flex}
+.bk-kr{font-size:48px;font-weight:800;line-height:1.3;color:#16283A;word-break:keep-all}
+.bk-ask{font-size:34px;font-weight:700;color:#EE6A35;margin-top:18px}
+.bk-zh{font-size:20px;color:var(--sub);margin-top:14px}
+.bk-x{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));font-size:16px;color:var(--sub)}
+/* 左右滑 */
+.swipewrap{margin:8px 0 2px}
+.swipe-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px;margin:0 2px 6px}
+.swipe-lab{font-weight:700;color:var(--sea-d)}
+.swipe-r{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-size:16px;white-space:nowrap}
+.swipe-btn{font:inherit;font-size:22px;line-height:1;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.swipe-btn:disabled{opacity:.3;cursor:default}
+.swipe{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 2px 6px;align-items:flex-start}
+.swipe::-webkit-scrollbar{display:none}
+.swipe>*{flex:0 0 88%;min-width:0;scroll-snap-align:start;margin:0!important}
+.swipe-dots{display:flex;justify-content:center;gap:5px;margin-top:4px}
+.swipe-dots span{width:7px;height:7px;border-radius:50%;background:#C8D5E1}
+.swipe-dots span.on{background:var(--sun);width:18px;border-radius:4px}
+.tl-swipewrap{position:relative;margin:0 0 12px}
+.tl-swipewrap::before{content:"";position:absolute;left:-24px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--pine);box-shadow:0 0 0 3px var(--bg)}
+.tl-swipe .tl-item::before{display:none}
+/* 小地圖 */
+.minimap{margin:8px 0 4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--sh)}
+.tl-map{margin:0 0 12px}
+.minimap svg{display:block;width:100%;height:auto;border-radius:12px;touch-action:manipulation}
+.mm-top{font-size:16px;font-weight:700;color:var(--sea-d);margin:0 2px 6px}
+.mm-pin{cursor:pointer}
+.mm-pin:focus{outline:none}
+.mm-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mm-chip{font:inherit;font-size:16px;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:2px 10px 2px 4px;border-radius:999px;border:1px solid var(--line);background:#F7FAFC;color:var(--ink);cursor:pointer}
+.mm-n,.cnum{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:var(--sun);color:#fff;font-size:15px;font-weight:700}
+.cnum{margin-right:6px;vertical-align:2px}
+.mm-w{font-size:15px;color:var(--sub)}
+.mm-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:15px;color:var(--sub)}
+a.nav{display:inline-flex;align-items:center;min-height:38px;padding:4px 12px;border-radius:10px;background:var(--sea);border:1px solid var(--sea);color:#fff!important;text-decoration:none;font-size:17px;font-weight:700}
+.btns a.nav{background:var(--sea);border-color:var(--sea);color:#fff}
+a.nav.big{width:100%;justify-content:center;min-height:46px;font-size:18px}
+.pinsheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(16,40,64,.18);padding:16px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .2s;max-width:760px;margin:0 auto}
+.pinsheet.on{transform:none}
+.ps-t{font-size:20px;font-weight:700;padding-right:36px}
+.ps-h{font-size:16px;color:var(--sub);margin-top:2px}
+.ps-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ps-b a:not(.nav){display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid #B9D3EA;background:var(--sea-l);color:var(--sea-d);text-decoration:none;font-size:17px}
+.ps-x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--grey-l);font-size:18px;cursor:pointer}
+.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--sun)}100%{box-shadow:none}}
+@media (prefers-reduced-motion: reduce){
+  .snow,.snow2,.glow{animation:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+@media (min-width:700px){
+  .flights{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:38px}
+}
+
+/* 字再大一級（頂端 A＋ 按鈕） */
+.fontbtn{flex:none;font:inherit;font-size:16px;font-weight:700;min-width:44px;height:36px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sea-d);cursor:pointer}
+html.bigtext #daypanel,html.bigtext .wrap>section:not(#days),html.bigtext .hero,html.bigtext footer,html.bigtext .foldbar{zoom:1.15}
+html.bigtext .fontbtn{background:var(--sea);color:#fff;border-color:var(--sea)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="回到最上面">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2463A6"/><path d="M20 7v26M9 13.5l22 13M9 26.5l22-13" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M17 9l3 3 3-3M17 31l3-3 3 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      哈爾濱
+    </a>
+    <button class="fontbtn" id="fontbtn" type="button" aria-label="字放大">A＋</button>
+    <nav class="menu" id="menu" aria-label="跳到">
+      <a href="#days">每日行程</a>
+      <a href="#prep">待辦</a>
+      <a href="#basic">航班</a>
+      <a href="#hotels-sec">住宿</a>
+      <a href="#warm">禦寒</a>
+      <a href="#apps">App</a>
+      <a href="#tips">提醒</a>
+      <a href="#sos">緊急</a>
+      <a href="#links">連結</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <div class="hero">
+    <svg viewBox="0 0 360 210" role="img" aria-label="哈爾濱插圖：索菲亞教堂、冰雪城堡、雪人、紅燈籠和下雪">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD9F0"/><stop offset="1" stop-color="#E9F2FA"/></linearGradient>
+      <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8F6FF"/><stop offset="1" stop-color="#8FC6EA"/></linearGradient></defs>
+      <rect width="360" height="210" fill="url(#sky)"/>
+      <circle cx="300" cy="40" r="16" fill="#FFF6D8" opacity=".9"/>
+      <!-- 遠山 -->
+      <path d="M-10 150L40 112L78 136L126 98L176 140L230 104L282 132L330 100L370 128V160H-10Z" fill="#D5E6F4"/>
+      <!-- 冰雪城堡 -->
+      <g class="glow">
+        <rect x="16" y="104" width="22" height="56" rx="2" fill="url(#ice)" stroke="#5E9FD0" stroke-width="1.5"/>
+        <path d="M14 104L27 80L40 104Z" fill="#CBE8FB" stroke="#5E9FD0" stroke-width="1.5"/>
+        <rect x="38" y="88" width="26" height="72" rx="2" fill="url(#ice)" stroke="#5E9FD0" stroke-width="1.5"/>
+        <path d="M36 88L51 56L66 88Z" fill="#CBE8FB" stroke="#5E9FD0" stroke-width="1.5"/>
+        <rect x="64" y="110" width="20" height="50" rx="2" fill="url(#ice)" stroke="#5E9FD0" stroke-width="1.5"/>
+        <path d="M62 110L74 90L86 110Z" fill="#CBE8FB" stroke="#5E9FD0" stroke-width="1.5"/>
+        <rect x="46" y="118" width="10" height="16" rx="5" fill="#FFE9A6"/><rect x="22" y="122" width="8" height="12" rx="4" fill="#FFB9D6"/><rect x="70" y="124" width="8" height="12" rx="4" fill="#B9F0D6"/>
+      </g>
+      <!-- 索菲亞教堂 -->
+      <g stroke="#6B3A2A" stroke-width="2" stroke-linejoin="round">
+        <rect x="150" y="96" width="76" height="64" fill="#B5543C"/>
+        <rect x="140" y="118" width="22" height="42" fill="#A94B35"/><rect x="214" y="118" width="22" height="42" fill="#A94B35"/>
+        <rect x="174" y="70" width="28" height="28" fill="#B5543C"/>
+        <path d="M172 72Q188 30 204 72Z" fill="#2F8F6B"/>
+        <path d="M188 40v-12M183 33h10" stroke="#E8B64C" stroke-width="2.2"/>
+        <path d="M140 120Q151 98 162 120Z" fill="#2F8F6B"/><path d="M214 120Q225 98 236 120Z" fill="#2F8F6B"/>
+        <path d="M176 160v-26a12 12 0 0 1 24 0v26Z" fill="#5A2A1E"/>
+        <rect x="160" y="106" width="8" height="14" rx="4" fill="#FFD98A"/><rect x="208" y="106" width="8" height="14" rx="4" fill="#FFD98A"/><rect x="184" y="78" width="8" height="12" rx="4" fill="#FFD98A"/>
+      </g>
+      <!-- 雪地 -->
+      <path d="M-10 158Q60 146 130 156T270 154T370 150V214H-10Z" fill="#FFFFFF"/>
+      <path d="M-10 176Q80 168 170 178T370 172" fill="none" stroke="#D7E7F3" stroke-width="2"/>
+      <!-- 雪人 -->
+      <g transform="translate(290 128)"><g class="bob">
+        <circle cx="0" cy="26" r="16" fill="#fff" stroke="#9CB8CF" stroke-width="2"/>
+        <circle cx="0" cy="2" r="11" fill="#fff" stroke="#9CB8CF" stroke-width="2"/>
+        <path d="M-12-6h24M-8-6v-10h16v10" fill="#D63B2F" stroke="#9E2A21" stroke-width="1.5"/>
+        <circle cx="-4" cy="0" r="1.6" fill="#2B2B2B"/><circle cx="4" cy="0" r="1.6" fill="#2B2B2B"/>
+        <path d="M0 3l8 2-8 1z" fill="#F08A2C"/>
+        <path d="M-10 11q10 5 20 0v4q-10 5-20 0z" fill="#D63B2F"/>
+        <circle cx="0" cy="22" r="1.8" fill="#2B2B2B"/><circle cx="0" cy="30" r="1.8" fill="#2B2B2B"/>
+      </g></g>
+      <!-- 紅燈籠 -->
+      <path d="M96 30Q180 56 264 30" fill="none" stroke="#7A4A3A" stroke-width="1.5"/>
+      <g class="glow"><ellipse cx="124" cy="45" rx="8" ry="9" fill="#D63B2F"/><path d="M124 54v6" stroke="#E8B64C" stroke-width="2"/></g>
+      <g class="glow" style="animation-delay:-1s"><ellipse cx="180" cy="52" rx="8" ry="9" fill="#D63B2F"/><path d="M180 61v6" stroke="#E8B64C" stroke-width="2"/></g>
+      <g class="glow" style="animation-delay:-2s"><ellipse cx="236" cy="45" rx="8" ry="9" fill="#D63B2F"/><path d="M236 54v6" stroke="#E8B64C" stroke-width="2"/></g>
+      <!-- 下雪 -->
+      <g fill="#fff" class="snow"><circle cx="30" cy="10" r="2.2"/><circle cx="92" cy="-20" r="1.8"/><circle cx="140" cy="0" r="2.4"/><circle cx="214" cy="-14" r="2"/><circle cx="262" cy="6" r="1.6"/><circle cx="330" cy="-8" r="2.4"/><circle cx="60" cy="-36" r="1.6"/><circle cx="300" cy="-30" r="2"/></g>
+      <g fill="#fff" class="snow2"><circle cx="12" cy="-4" r="1.6"/><circle cx="70" cy="14" r="2"/><circle cx="118" cy="-26" r="1.6"/><circle cx="196" cy="4" r="1.8"/><circle cx="246" cy="-22" r="2.2"/><circle cx="282" cy="-2" r="1.6"/><circle cx="350" cy="12" r="1.8"/><circle cx="166" cy="-34" r="2"/></g>
+    </svg>
+    <div class="hero-txt">
+      <h1>哈爾濱・雪鄉 7 天 6 夜</h1>
+      <p class="date">2026/12/27（日）～ 2027/1/2（六）</p>
+      <p class="who">廣州轉機・冰雪大世界跨年・中國雪鄉</p>
+      <div id="status"><span class="count">行程載入中…</span></div>
+    </div>
+  </div>
+
+  <section id="days" class="nofold">
+    <div class="sec-h"><span class="dot"></span><h2>每日行程</h2></div>
+    <p class="sec-sub">點上面的日期切換。大陸跟台灣<b>同一個時區</b>，不用調時間。團體行程以領隊當天通知為準。<span class="tg must" style="vertical-align:1px">必去</span> 是這趟最不能錯過的。</p>
+    <div class="daytabs" id="daytabs" role="tablist" aria-label="選日期"></div>
+    <div id="daypanel"></div>
+  </section>
+
+  <section id="prep">
+    <div class="sec-h"><h2>✅ 出發前要完成的事</h2></div>
+    <p class="sec-sub">打勾只存在你自己的手機，每個人各勾各的。黃底虛線的字點一下就能複製。</p>
+    <div class="progressbar" aria-hidden="true"><i id="pbar"></i></div>
+    <div class="progress" id="progress"></div>
+    <div class="card" id="checklist"></div>
+  </section>
+
+  <section id="basic" class="nofold">
+    <div class="sec-h"><span class="dot w"></span><h2>航班</h2></div>
+    <p class="sec-sub">四段都是南方航空，時間都是當地時間（跟台灣同時區）。</p>
+    <div class="flights">
+      <div class="card flight go">
+        <span class="lab">去程①・12/27（日）</span>
+        <div class="route">
+          <div><div class="t">15:30</div><div class="p">桃園 T2</div></div>
+          <svg viewBox="0 0 56 28" aria-hidden="true"><path d="M2 21h44" stroke="#9FB3C6" stroke-width="2" stroke-dasharray="3 4"/><path d="M20 5h4l9 9h11c3 0 3 4 0 4H33l-9 9h-4l5-9h-8l-3 3h-3l2-5-2-5h3l3 3h8z" fill="#2463A6"/></svg>
+          <div><div class="t">17:40</div><div class="p">廣州 白雲</div></div>
+        </div>
+        <div class="no">南方航空 CZ3098</div>
+        <div class="note">當晚住廣州（迎商酒店 北京路步行街店）</div>
+      </div>
+      <div class="card flight go">
+        <span class="lab">去程②・12/28（一）</span>
+        <div class="route">
+          <div><div class="t">07:45</div><div class="p">廣州 白雲</div></div>
+          <svg viewBox="0 0 56 28" aria-hidden="true"><path d="M2 21h44" stroke="#9FB3C6" stroke-width="2" stroke-dasharray="3 4"/><path d="M20 5h4l9 9h11c3 0 3 4 0 4H33l-9 9h-4l5-9h-8l-3 3h-3l2-5-2-5h3l3 3h8z" fill="#2463A6"/></svg>
+          <div><div class="t">11:55</div><div class="p">哈爾濱 太平 T2</div></div>
+        </div>
+        <div class="no">南方航空 CZ3615</div>
+        <div class="note">國內線：行動電源要有 3C 標誌（見待辦）</div>
+      </div>
+      <div class="card flight back">
+        <span class="lab">回程①・1/1（五）</span>
+        <div class="route">
+          <div><div class="t">19:30</div><div class="p">哈爾濱 太平 T2</div></div>
+          <svg viewBox="0 0 56 28" aria-hidden="true"><path d="M2 21h44" stroke="#9FB3C6" stroke-width="2" stroke-dasharray="3 4"/><path d="M20 5h4l9 9h11c3 0 3 4 0 4H33l-9 9h-4l5-9h-8l-3 3h-3l2-5-2-5h3l3 3h8z" fill="#2463A6"/></svg>
+          <div><div class="t">00:20</div><div class="p">廣州 白雲</div></div>
+        </div>
+        <div class="no">南方航空 CZ3624</div>
+        <div class="note">1/2 凌晨到，入住亞朵酒店</div>
+      </div>
+      <div class="card flight back">
+        <span class="lab">回程②・1/2（六）</span>
+        <div class="route">
+          <div><div class="t">12:15</div><div class="p">廣州 白雲</div></div>
+          <svg viewBox="0 0 56 28" aria-hidden="true"><path d="M2 21h44" stroke="#9FB3C6" stroke-width="2" stroke-dasharray="3 4"/><path d="M20 5h4l9 9h11c3 0 3 4 0 4H33l-9 9h-4l5-9h-8l-3 3h-3l2-5-2-5h3l3 3h8z" fill="#2463A6"/></svg>
+          <div><div class="t">14:15</div><div class="p">桃園 T2</div></div>
+        </div>
+        <div class="no">南方航空 CZ3097</div>
+        <div class="note">國際線，起飛前 3 小時到機場最保險</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hotels-sec" class="nofold">
+    <div class="sec-h"><span class="dot g"></span><h2>住宿</h2></div>
+    <p class="sec-sub">地址點一下就複製，給司機看簡體那行。哈爾濱、橫道河子、雪鄉住哪，行程圖沒寫，以領隊通知為準。</p>
+    <div class="card" id="hotels"></div>
+  </section>
+
+  <section id="warm">
+    <div class="sec-h"><h2>🧣 禦寒裝備</h2></div>
+    <p class="sec-sub">哈爾濱、雪鄉 12 月底白天零下十幾度、晚上可以到零下二、三十度。照這張清單帶，打勾一樣只存在你自己的手機。</p>
+    <div class="card" id="warmList"></div>
+  </section>
+
+  <section id="apps">
+    <div class="sec-h"><h2>📱 要裝的 App</h2></div>
+    <p class="sec-sub">在台灣就裝好、註冊好（支付寶、微信要綁卡、實名，出國前做完），到了大陸網路一通就能用。每個 App 都有 iPhone、Android 下載按鈕，點了直接開商店頁。</p>
+    <div class="card" id="appList"></div>
+  </section>
+
+  <section id="tips">
+    <div class="sec-h"><h2>💡 出國提醒</h2></div>
+    <p class="sec-sub">第一次去大陸東北，到了才發現會很麻煩的事。</p>
+    <div class="card"><ol class="plain" id="tipList"></ol></div>
+  </section>
+
+  <section id="sos">
+    <div class="sec-h"><h2>🆘 緊急聯絡</h2></div>
+    <p class="sec-sub">用台灣門號漫遊就能直接點著撥。</p>
+    <div class="card tel"><ol class="plain" id="sosList"></ol></div>
+  </section>
+
+
+  <section id="links">
+    <div class="sec-h"><h2>🔗 連結總表</h2></div>
+    <div class="card"><ol class="plain" id="linkList"></ol></div>
+  </section>
+
+
+  <div class="foldbar" id="foldbar">上面每一區點標題可以打開／收起<br><button type="button" data-a="open">全部打開</button><button type="button" data-a="close">全部收起</button></div>
+
+  <footer>
+    <svg viewBox="0 0 120 24" aria-hidden="true"><path d="M10 12h100" stroke="#C9DBEC" stroke-width="2"/><path d="M60 3v18M52 7.5l16 9M52 16.5l16-9" stroke="#2463A6" stroke-width="2.5" stroke-linecap="round"/></svg>
+    整理日期：2026/12/5。行程以旅行社行程圖為準，領隊現場有調整就照領隊的。<br>
+    中壢專業房仲喵爸 整理
+  </footer>
+</div>
+<script src="harbin.js"></script>
+</body>
+</html>
