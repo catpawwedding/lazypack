@@ -104,6 +104,19 @@ table.temps tr.cold td:nth-child(n+2){color:#184B82;font-weight:700}
 .ln{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sea);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 ul.wearlist{margin:0;padding-left:22px}
 ul.wearlist li{margin:4px 0}
+.stage{padding:9px 10px;border-left:4px solid #E8B64C;background:#FFFBF0;border-radius:8px;margin:8px 0;font-size:17px;line-height:1.6}
+.stage.cold{border-color:#5E9FD0;background:#EEF5FC}
+.stage.colder{border-color:#184B82;background:#E1ECF8}
+.st-h{font-weight:700;font-size:18px;margin-bottom:2px}
+.wgroup{margin:14px 0 4px;padding:8px 10px;border-radius:10px;background:var(--sea-l)}
+.wgroup.hrb{background:#E6F4FB}
+.wg-h{font-weight:700;font-size:19px}
+.wg-s{font-size:15px;color:var(--sub)}
+.buymeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 4px}
+.buymeta .sku{font-family:ui-monospace,Menlo,monospace;font-size:15px}
+.buymeta .bq{font-size:16px;color:var(--sub)}
+.buymeta .bp{font-weight:700;color:var(--sun);font-size:17px}
+.buytotal{margin:6px 0 2px;font-weight:700;text-align:right;color:var(--sea-d)}
 .wear{margin:10px 0 0;background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:17px;line-height:1.55}
 .wear .wt{display:inline-block;background:var(--sun);color:#fff;border-radius:6px;padding:0 8px;font-size:15px;font-weight:700;margin-right:6px}
 .wear a{white-space:nowrap}
@@ -415,7 +428,7 @@ html.bigtext .fontbtn{background:var(--sea);color:#fff;border-color:var(--sea)}
       <p class="date">2026/12/27（日）～ 2027/1/2（六）</p>
       <p class="who">廣州轉機・冰雪大世界跨年・中國雪鄉</p>
       <div id="status"><span class="count">行程載入中…</span></div>
-      <a class="coldtip" href="#warm">🧥 最冷零下 30 度，先看「低溫穿著」→</a>
+      <a class="coldtip" href="#warm">🧥 最冷零下 30 度：穿著＋採購清單先看 →</a>
     </div>
   </div>
 
@@ -439,7 +452,60 @@ html.bigtext .fontbtn{background:var(--sea);color:#fff;border-color:var(--sea)}
         <tr class="cold"><td>中國雪鄉（最冷）</td><td>約 -15～-22°C</td><td>約 -28～-35°C</td></tr>
         <tr class="cold"><td>冰雪大世界跨年夜（站在戶外好幾個小時）</td><td colspan="2">約 -22～-28°C，風一吹體感再低 5～10 度</td></tr>
       </table>
-      <p class="muted" style="margin:6px 0 0">溫度是往年經驗的大約範圍，不是預報。<a href="https://www.weather.com.cn/weather/101050101.shtml" target="_blank" rel="noopener">看哈爾濱 7 天預報</a></p>
+      <p class="muted" style="margin:6px 0 0">溫度是往年經驗的大約範圍，不是預報。<a href="https://weather.com/zh-TW/weather/tenday/l/CHXX0046:1:CH" target="_blank" rel="noopener">看哈爾濱 7 天預報</a></p>
+    </div>
+
+    <div class="card wearcard">
+      <h3 class="w-h">👕 每個階段穿什麼（照順序）</h3>
+      <div class="stage"><div class="st-h">① 12/27 桃園出發 → 廣州過夜（約 12～20°C）</div>
+        長袖上衣＋<b>MH500 刷毛外套</b>（或家裡的刷毛）＋長褲＋包鞋。<b>NH900 極寒外套放隨身行李</b>，不用穿。廣州比台灣還暖一點，不用另外買外套。</div>
+      <div class="stage"><div class="st-h">② 12/28 早上在廣州酒店出門前</div>
+        <b>先把 BL500 內搭衣褲穿在裡面</b>，外面照昨天穿。飛機上覺得熱就把刷毛拉鍊拉開。05:15 就要出門，前一晚把今天要穿的擺好。</div>
+      <div class="stage cold"><div class="st-h">③ 12/28 落地哈爾濱，下飛機前換好（約 -15°C）</div>
+        上身：BL500 → MH500 刷毛 → <b>NH900</b>，拉鍊拉到下巴、帽子戴上<br>下身：BL500 內搭褲 → 長褲（防風的最好）<br>其他：厚襪、包鞋、毛帽、<b>HUG500 脖圍拉高遮口鼻</b>、內層觸控手套<br>還沒買雪地裝備前，以坐車移動為主，不要在戶外久待。</div>
+      <div class="stage cold"><div class="st-h">④ 12/28 下午到衣彬之家買齊（索菲亞教堂旁）</div>
+        雪靴、雪褲、雷鋒帽、外層連指手套、羊毛襪、暖暖包、防滑鞋套，<b>買完當場換上</b>（店裡可以寄放行李）。時間跟領隊確認；店開到晚上 12 點，晚餐後也能去。</div>
+      <div class="stage cold"><div class="st-h">⑤ 哈爾濱市區觀光（約 -12～-25°C）</div>
+        上身三層（BL500＋刷毛＋NH900）、下身 BL500＋雪褲、羊毛襪＋雪靴＋防滑鞋套、雷鋒帽、脖圍、內層＋連指手套。進餐廳、商場就脫外套和帽子。</div>
+      <div class="stage colder"><div class="st-h">⑥ 極寒雪地：虎峰嶺、雪鄉、亞布力、冰雪大世界跨年（-20～-35°C）</div>
+        ⑤ 全部穿上，再加：<b>暖暖包貼背後和肚子（隔一層衣服）、腳底貼暖足貼</b>、脖圍拉到鼻子、太陽眼鏡（白天）。<b>每 30～40 分鐘進室內回暖一次</b>，衣服規格再好，也不能撐一整晚在戶外不進室內。手機放貼身口袋，拍完就收。</div>
+      <div class="stage"><div class="st-h">⑦ 1/1 回程 → 1/2 廣州（約 10～20°C）</div>
+        哈爾濱機場報到前把雪靴、雪褲收進托運（或在當地送人）；身上留 NH900 到廣州再脫。1/2 在廣州穿刷毛外套就好。</div>
+      <p class="muted" style="margin:8px 0 0">出發前 3 天會再依實際天氣預報調整。這趟是<b>廣州轉機</b>（不是上海），所以第一晚是廣州的溫度。</p>
+    </div>
+
+    <h3 class="w-h" style="margin:16px 0 4px">🛒 採購清單：台灣買什麼、哈爾濱買什麼</h3>
+    <p class="sec-sub" style="margin-top:0">原則：落地就要穿、回台灣還會穿的在台灣買；雪地專用、只會用這一趟的到哈爾濱買便宜的。迪卡儂貨號、價錢是 12/5 官網核對過的。打勾只存在你自己的手機。</p>
+    <div class="card" id="buyList"></div>
+
+    <div class="card wearcard">
+      <h3 class="w-h">🏬 迪卡儂桃園門市＋怎麼查庫存</h3>
+      <ul class="wearlist">
+        <li><b>中壢門市</b>：中壢區中華路一段 450 號，<a href="tel:034511292">(03)451-1292</a>，每天 10:00～22:00</li>
+        <li><b>八德門市</b>：八德區介壽路一段 728 號，<a href="tel:033612686">(03)361-2686</a>，每天 10:00～22:00</li>
+      </ul>
+      <ol class="steps" style="margin-top:8px">
+        <li>點上面清單的「迪卡儂商品頁」</li>
+        <li>先選尺寸（沒選尺寸「查看庫存」點不動）</li>
+        <li>往下捲到「查詢門市庫存」→ 點「查看庫存」，找「桃園中壢店」「桃園八德店」</li>
+        <li>顯示「否」就看另一家，或直接下單選門市取貨（免運）</li>
+        <li>出門前打電話再確認一次最保險</li>
+      </ol>
+      <p class="muted" style="margin:6px 0 0">12/5 實測：NH900 M 號八德有貨、中壢沒有。</p>
+      <div class="btns"><a href="https://www.decathlon.tw/s/%E9%96%80%E5%B8%82%E8%B3%87%E8%A8%8A/%E6%A1%83%E5%9C%92-%E4%B8%AD%E5%A3%A2%E9%96%80%E5%B8%82" target="_blank" rel="noopener">中壢門市頁</a><a href="https://www.decathlon.tw/s/%E9%96%80%E5%B8%82%E8%B3%87%E8%A8%8A/%E6%A1%83%E5%9C%92-%E5%85%AB%E5%BE%B7%E9%96%80%E5%B8%82" target="_blank" rel="noopener">八德門市頁</a></div>
+    </div>
+
+    <div class="card wearcard">
+      <h3 class="w-h">🧊 衣彬之家（哈爾濱）</h3>
+      <p style="margin:0 0 6px"><b>哈爾濱市道里區透籠街 58 號 曼哈頓商廈 B1（地下一樓）</b>，在聖索菲亞教堂西南邊，走路 2～3 分鐘。給司機看：<span class="copy">哈尔滨市道里区透笼街58号曼哈顿商厦负一层 衣彬之家</span></p>
+      <ul class="wearlist">
+        <li>🕘 08:30～24:00（2026/11 台灣部落客實地記錄）；元旦有開但最擠</li>
+        <li>帽子、圍巾、手套、雪靴、雪褲、棉服一次買齊；門口可以<b>免費寄放行李</b>，有充電、WiFi</li>
+        <li>付款：帶支付寶、微信，加一點人民幣現金備用（付款方式沒查到明確說明）</li>
+        <li>最便宜的款常缺貨；平價品保暖度和做工有落差，看清楚標籤再買。旺季結帳要排隊，預留 1 小時</li>
+        <li>⚠️ 中央大街上有一家<b>「衣杉之家」</b>，只差一個字，不是同一家</li>
+      </ul>
+      <div class="btns"><a href="https://uri.amap.com/marker?position=126.62068,45.76749&amp;name=%E8%A1%A3%E5%BD%AC%E4%B9%8B%E5%AE%B6&amp;coordinate=wgs84&amp;callnative=1&amp;src=meowdad-trip" target="_blank" rel="noopener">高德地圖</a><a href="https://www.google.com/maps/search/?api=1&amp;query=45.76749,126.62068" target="_blank" rel="noopener">Google 地圖</a><a class="art" href="https://www.paine0602.com/harbin-yibinzhijia/" target="_blank" rel="noopener">📖 Paine 部落格實地採購記錄</a></div>
     </div>
 
     <div class="card wearcard">
@@ -459,7 +525,7 @@ html.bigtext .fontbtn{background:var(--sea);color:#fff;border-color:var(--sea)}
     <div class="card wearcard">
       <h3 class="w-h">⚠️ 三個最常犯的錯</h3>
       <ul class="wearlist">
-        <li><b>羽絨外套跟雪靴托運了</b>：12/28 從廣州飛，11:55 落地哈爾濱，一出機場就是零下十幾度。<b>羽絨外套、毛帽、手套要放隨身行李</b>，在飛機上或下飛機前就換好。廣州那晚 15 度，穿薄外套就好。</li>
+        <li><b>極寒外套托運了</b>：12/28 從廣州飛，11:55 落地哈爾濱，一出機場就是零下十幾度。<b>NH900、BL500、毛帽、脖圍、手套放隨身行李</b>，下飛機前就換好。廣州那晚 15 度，穿刷毛外套就好。</li>
         <li><b>進室內不脫</b>：餐廳、車上、飯店暖氣都 20 幾度，穿著羽絨衣一定流汗，汗濕了再出門會冷到發抖。<b>一進門就脫外套、帽子</b>，出門前再全部穿回去。</li>
         <li><b>冰雪大世界穿太少</b>：跨年夜會在戶外站好幾個小時等倒數，是整趟最冷的一晚。所有東西都穿上，暖暖包貼背後和肚子（隔一層衣服，別直接貼皮膚），多帶兩包手握的。</li>
       </ul>
@@ -474,14 +540,9 @@ html.bigtext .fontbtn{background:var(--sea);color:#fff;border-color:var(--sea)}
       <p style="margin:6px 0 0"><b>處理</b>：馬上進有暖氣的地方，用自己的體溫或溫水（不要熱水）慢慢回溫。<b>不要用雪搓、不要用力揉、不要直接靠暖氣或火烤</b>，會傷得更重。起水泡、一直沒恢復知覺就找領隊去看醫生。</p>
     </div>
 
-    <div class="card wearcard">
-      <h3 class="w-h">🧳 回程換裝</h3>
-      <p style="margin:0">1/1 晚上在哈爾濱機場報到前，把雪褲、雪靴這些厚的收進托運行李，身上留羽絨外套就好；凌晨到廣州大約 10 度出頭，1/2 白天 15～20 度。</p>
-    </div>
-
-    <h3 class="w-h" style="margin:16px 0 8px">✅ 裝備打勾清單</h3>
-    <p class="sec-sub" style="margin-top:0">打勾只存在你自己的手機。</p>
-    <div class="card" id="warmList"></div>
+    <h3 class="w-h" style="margin:16px 0 4px">🧳 行李打包＋安檢</h3>
+    <p class="sec-sub" style="margin-top:0">12/28、1/1 是大陸國內線，行動電源抓很嚴。禦寒衣物一律隨身，托運晚到也不怕。</p>
+    <div class="card" id="packList"></div>
   </section>
 
   <section id="prep">
@@ -579,6 +640,6 @@ html.bigtext .fontbtn{background:var(--sea);color:#fff;border-color:var(--sea)}
     中壢專業房仲喵爸 整理
   </footer>
 </div>
-<script src="harbin.js?v=20261205c"></script>
+<script src="harbin.js?v=20261205d"></script>
 </body>
 </html>

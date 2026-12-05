@@ -1301,6 +1301,37 @@ var R_D4D = [
 ];
 
 
+  // 參考連結不要大陸簡體字：簡體頁一律換成繁體來源（12/5 逐頁打開確認過），換不到就拿掉
+  var REPL = {"https://hk.trip.com/blog/harbin-guide/":[{"l":"哈爾濱旅遊攻略：景點、餐廳、費用（Trip.com 香港）","u":"https://hk.trip.com/blog/harbin-guide/"}],"https://www.thechinajourney.com/zh/%E5%93%88%E7%88%BE%E6%BF%B1%E5%90%83%E4%BB%80%E9%BA%BC/":[{"l":"哈爾濱美食指南（The China Journey）","u":"https://www.thechinajourney.com/zh/%E5%93%88%E7%88%BE%E6%BF%B1%E5%90%83%E4%BB%80%E9%BA%BC/"}],"https://www.news.cn/fortune/20250626/b6d0700fd15d451bb184933b52ea8b3f/c.html":[{"l":"陸民航局禁無3C行動電源上機（食尚玩家）","u":"https://supertaste.tvbs.com.tw/hot/355366"},{"l":"民航局說明禁無3C尿袋上機（HK01）","u":"https://www.hk01.com/即時中國/60252706/中國民航局回應禁無3c尿袋上機-起火事件頻發-電池質量參差不齊"}],"https://www.csair.com/tw/zh/":[{"l":"南航台灣官網（繁中）","u":"https://www.csair.com/tw/tc/"}],"https://www.csair.com/tw/zh/tourguide/airport_service/airports_info/domestic/18h966t4mga1p.shtml":[{"l":"廣州白雲國際機場 T2 航站樓（南航繁中）","u":"https://www.csair.com/tw/tc/tourguide/airport_service/airports_info/domestic/18h966t4mga1p.shtml"}],"https://m.thepaper.cn/baijiahao_15707742":[{"l":"北京路與千年古道攻略（Wander in China）","u":"https://www.wanderinchina.com/zh/destinations/guangzhou/beijing-road/"}],"https://www.newsgd.com/node_61d6cab663/64ad7e8f78.shtml":[{"l":"文明路六家在地小吃（Newsgd，英文）","u":"https://www.newsgd.com/node_61d6cab663/64ad7e8f78.shtml"}],"https://m.bendibao.com/show322564.html":[],"https://i.ifeng.com/c/8xLEUO5Hqvz":[],"https://i.ifeng.com/c/8xIp4TBqzLU":[],"https://www.nia.gov.cn/":[],"https://www.weather.com.cn/weather/101050101.shtml":[{"l":"哈爾濱 10 天天氣預報（Weather.com）","u":"https://weather.com/zh-TW/weather/tenday/l/CHXX0046:1:CH"}],"https://m.thepaper.cn/baijiahao_18599693":[{"l":"濱洲鐵路橋（老江橋）（維基百科）","u":"https://zh.wikipedia.org/zh-tw/%E6%BB%A8%E6%B4%B2%E9%93%81%E8%B7%AF%E6%A1%A5"}],"https://www.news.cn/20260803/f6eeaa980a17490bb980c990bdaad61a/c.html":[{"l":"哈爾濱3天2夜行程：馬迭爾冰棍（Trip.com）","u":"https://hk.trip.com/blog/harbin-itinerary-3days/"}],"https://gs.ctrip.com/html5/you/travels/151/4087951.html":[{"l":"哈爾濱自由行：馬迭爾冰棍、華梅西餐（James）","u":"https://jamesdiscover.tw/blog/2537"}],"https://gs.ctrip.com/html5/you/travels/151/3994564.html":[{"l":"哈爾濱3天2夜：地道俄式西餐（Trip.com）","u":"https://hk.trip.com/blog/harbin-itinerary-3days/"}],"https://www.news.cn/photo/20251225/80f53e9a013244fb84afc9dc94e43532/c.html":[{"l":"松花江冰雪嘉年華開幕破紀錄（香港文匯網）","u":"https://www.wenweipo.com/a/202501/04/AP6779471ee4b060a3388c4c7f.html"}],"https://www.news.cn/local/20260127/6b348ac7a6b14adbb78a58fd16918239/c.html":[],"https://gs.ctrip.com/html5/you/travels/151/4113986.html":[{"l":"哈爾濱伴手禮：紅腸、紫皮糖、啤酒（James）","u":"https://jamesdiscover.tw/blog/2537"}],"https://www.chinanews.com.cn/sh/2026/12-04/10742559.shtml":[{"l":"第28屆冰雪大世界開園時間與門票（Trip.com）","u":"https://tw.trip.com/blog/harbin-ice-snow-world/"}],"https://m.gmw.cn/2025-12/16/content_1304265503.htm":[{"l":"超長冰滑梯！冰雪大世界怎麼玩（HK01）","u":"https://www.hk01.com/%E8%97%9D%E6%96%87%E4%B8%AD%E5%9C%8B/1092768/%E7%94%A8%E5%86%B0%E9%9B%95%E5%87%BA%E9%A6%99%E6%B8%AF%E5%9C%B0%E6%A8%99-%E9%82%84%E6%9C%89%E8%B6%85%E9%95%B7%E5%86%B0%E6%BB%91%E6%A2%AF-%E5%93%88%E7%88%BE%E6%BF%B1%E5%86%B0%E9%9B%AA%E5%A4%A7%E4%B8%96%E7%95%8C%E6%80%8E%E9%BA%BC%E7%8E%A9"}],"https://www.news.cn/local/20260101/cc4c7fba636a46e0ae76d2d29be5470b/c.html":[{"l":"冰雪大世界延時營業、數萬人倒數跨年（文匯網）","u":"https://www.wenweipo.com/a/202401/01/AP6591cab0e4b0df1fefd21fe4.html"}],"https://www.news.cn/20260508/fed018beb50f418fbcb9f2833e82327b/c.html":[{"l":"老道外中華巴洛克街區（James 哈爾濱攻略）","u":"https://jamesdiscover.tw/blog/2537"}],"https://gs.ctrip.com/html5/you/travels/2240/4025864.html":[{"l":"大雪覆蓋的橫道河子童話小鎮（痞客邦）","u":"https://sypss91026.pixnet.net/blog/posts/12227069830"}],"https://www.dahepiao.com/lvyounews1/20241213497929.html":[{"l":"橫道河子東北虎林園參觀攻略（永安旅遊）","u":"https://www.wingontravel.com/discovery/scenic-hengdao-tiger-forest-park-13101114"}],"https://www.dahepiao.com/lvyounews1/20250425511042.html":[{"l":"亞布力虎峰嶺風景區參觀攻略（永安旅遊）","u":"https://www.wingontravel.com/discovery/scenic-yabulihufengling-scenic-area-18604580"}],"https://touch.travel.qunar.com/youji/6091885":[],"https://touch.go.qunar.com/poi/9546815":[{"l":"亞雪驛站十里畫廊攻略（Trip.com 香港）","u":"https://hk.trip.com/moments/theme/poi-yaxue-station-shili-gallery-15490480-comprehensive-guides-993136/"}],"https://gs.ctrip.com/html5/you/travels/100055/4079693.html":[{"l":"雪鄉攻略：凍梨、禦寒（East China Trip）","u":"https://www.eastchinatrip.com/zh-hant/snow-town-china-travel-guide/"}],"https://m.gmw.cn/2026-11/18/content_1304587339.htm":[{"l":"中國雪鄉正式開園（香港文匯網，2024）","u":"https://www.wenweipo.com/a/202411/17/AP6739ded7e4b05de93791ae81.html"}],"https://www.thepaper.cn/newsDetail_forward_34608655":[{"l":"雪鄉東北大秧歌表演（East China Trip）","u":"https://www.eastchinatrip.com/zh-hant/snow-town-china-travel-guide/"}],"https://gs.ctrip.com/html5/you/travels/1445063/3943467.html":[{"l":"雪鄉攻略：夢幻家園（East China Trip）","u":"https://www.eastchinatrip.com/zh-hant/snow-town-china-travel-guide/"}],"https://gs.ctrip.com/html5/you/travels/100055/3989352.html":[{"l":"中國雪鄉參觀攻略：雪韻大街（永安旅遊）","u":"https://www.wingontravel.com/discovery/scenic-china-s-snow-town-10558869"}],"https://you.ctrip.com/yougourmet/restaurantlist/xuexiangnationalforestpark1445063.html":[]};
+  function fixIntro(list) {
+    if (!list) return list;
+    var out = [], seen = {};
+    list.forEach(function (x) { (REPL.hasOwnProperty(x.u) ? REPL[x.u] : [x]).forEach(function (y) { if (!seen[y.u]) { seen[y.u] = 1; out.push(y); } }); });
+    return out;
+  }
+  function fixAll(arr) {
+    arr.forEach(function (it) {
+      if (it.intro) it.intro = fixIntro(it.intro);
+      if (it.links) it.links = fixIntro(it.links);
+      if (it.spots) fixAll(it.spots);
+    });
+  }
+  [R_CHECKS, R_D0, R_D1, R_D2, R_D3, R_D4D, R_D4N, R_D5, R_D6].forEach(fixAll);
+  // 12/28：衣彬之家排在索菲亞教堂那張卡後面（就在教堂旁）
+  (function () {
+    var k = -1; R_D1.forEach(function (it, i) { if (it.n && it.n.indexOf('聖索菲亞教堂') === 0) k = i; });
+    if (k < 0) throw new Error('找不到索菲亞教堂卡');
+    R_D1.splice(k + 1, 0, { t: '索菲亞旁', icon: '🧊', n: '衣彬之家（禦寒用品集合店）', cn: '衣彬之家 哈尔滨道里区透笼街58号曼哈顿商厦', ll: [45.76749, 126.62068],
+      hours: '08:30～24:00', d: '聖索菲亞教堂西南邊、曼哈頓商廈 B1（地下一樓），走路 2～3 分鐘。雪靴、雪褲、雷鋒帽、連指手套、羊毛襪、暖暖包、防滑鞋套一次買齊，買完當場換上。',
+      eat: ['雪地靴 ¥100～180', '雪褲 ¥80～120', '雷鋒帽 ¥20～40（帽子＋圍巾＋手套三件套有時 ¥29）', '連指手套 ¥40～60', '暖暖包＋暖足貼 各 10 片 ¥30～50'],
+      tip: '可以免費寄放行李、有充電和 WiFi。預留 1 小時（結帳要排隊）。跟領隊確認幾點去；店開到半夜，晚餐後也能來。要買什麼、怎麼挑，看上面「低溫穿著」的採購清單。',
+      warn: '中央大街上有一家「衣杉之家」，只差一個字，不是同一家。',
+      intro: [{ l: '衣彬之家實地採購記錄（Paine 部落格）', u: 'https://www.paine0602.com/harbin-yibinzhijia/' }],
+      links: [{ l: '看採購清單', u: '#warm' }] });
+  })();
+  R_LINKS = [].concat.apply([], R_LINKS.map(function (x) { return REPL.hasOwnProperty(x[1]) ? REPL[x[1]].map(function (y) { return [y.l, y.u]; }) : [x]; }));
+  R_TIPS = R_TIPS.map(function (t) { return t.replace(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g, function (m, u) { return REPL.hasOwnProperty(u) ? REPL[u].map(function (y) { return '<a href="' + y.u + '" target="_blank" rel="noopener">' + y.l + '</a>'; }).join('、') : m; }); });
+
   var START = '2026-12-27';
   var DEPART_NOTE = '12/27（日）15:30 桃園 T2 起飛，集合時間看領隊通知';
   var DEPART_TODAY = '南航 CZ3098 15:30 桃園第二航廈起飛';
@@ -1320,8 +1351,8 @@ var R_D4D = [
     R_HOTELS_GZ[1]
   ].map(function (h) { if (!h.map && (h.ll || h.cn)) h.map = { cn: h.cn, q: h.cn, ll: h.ll }; return h; });
   var WEAR = {
-    d0: '廣州約 15～20°C，薄外套就好。🔴 羽絨外套、毛帽、手套放「隨身行李」，不要托運，明天一落地就要穿。',
-    d1: '哈爾濱白天約 -15°C、晚上 -25°C。三層全套＋雪靴，在飛機上就換好再下機。逛中央大街前先貼暖暖包。',
+    d0: '廣州約 15～20°C，刷毛外套就好。🔴 NH900 極寒外套、BL500 內搭、毛帽、脖圍、手套全部放「隨身行李」，明天一落地就要穿。',
+    d1: '早上出門前先把 BL500 穿在裡面；下飛機前套上 NH900、脖圍拉高、戴帽子。哈爾濱白天約 -15°C、晚上 -25°C。下午到索菲亞教堂旁的衣彬之家買齊雪靴、雪褲、雷鋒帽、連指手套，買完當場換上。',
     d2: '山區白天約 -15～-20°C、晚上 -25°C 以下。全套＋雪褲（虎峰嶺雪地、坐雪圈會濕），手套帶防水的。',
     d3: '整趟最冷之一：雪鄉晚上可能零下 30 度以下。全部穿上、暖暖包貼背後和腳底、手機放貼身口袋。火炕民宿晚上很熱，睡覺換薄的。',
     d4: '白天亞布力雪地，晚上冰雪大世界在戶外站好幾小時等跨年＝整趟最冷的一晚。所有東西都穿上，多帶 2～3 包暖暖包。',
@@ -2291,40 +2322,99 @@ var R_D4D = [
     setTimeout(function () { $('days').scrollIntoView({ block: 'start' }); }, 50);
   }
 
-  // ---------- 禦寒裝備清單（打勾存在自己手機） ----------
-  var WARM = [
-    { id: 'base', t: '發熱衣＋發熱褲 2～3 套', d: '羊毛或刷毛材質，別穿純棉（流汗後變冰的）。白天在室外、晚上看冰燈都穿。' },
-    { id: 'mid', t: '中層：刷毛外套或羽絨背心', d: '室內暖氣很強（20 幾度），進門要能脫，所以一層一層穿、不要只穿一件超厚的。' },
-    { id: 'coat', t: '長版羽絨外套（防風、蓋過屁股、有帽子）', d: '最重要的一件。短版的話腰和屁股會冷到受不了。' },
-    { id: 'pants', t: '防水雪褲，或鋪棉保暖褲', d: '雪鄉、虎峰嶺、亞布力會坐雪圈、踩深雪，牛仔褲濕了會結冰。' },
-    { id: 'boots', t: '防水防滑雪靴（鞋底紋路要深）', d: '哈爾濱路面整片結冰，球鞋一定滑。沒有雪靴的，至少買一副套在鞋底的冰爪（網路約台幣 200～400，當地也買得到）。' },
-    { id: 'socks', t: '厚羊毛襪 4 雙以上', d: '腳最容易凍。一天一雙，濕了馬上換。' },
-    { id: 'head', t: '毛帽（要蓋住耳朵）＋脖圍＋口罩', d: '耳朵和臉最先凍痛。口罩擋風，吸進去的空氣比較不刺。' },
-    { id: 'gloves', t: '手套兩層：薄的觸控手套＋外層防水厚手套', d: '拍照時脫外層、留觸控那層，手才不會直接碰到零下二十度。' },
-    { id: 'pads', t: '暖暖包（貼式＋手握式）', d: '貼在背後、肚子（不要貼直接碰皮膚），腳底用專用鞋墊式。當地便利商店、景區也有賣，帶幾包就好。' },
-    { id: 'lip', t: '護唇膏、乳液、護手霜', d: '東北非常乾，室內暖氣更乾，嘴唇兩天就裂。' },
-    { id: 'sun', t: '太陽眼鏡', d: '雪地反光很刺眼，雪鄉、亞布力白天戴。' },
-    { id: 'phone', t: '手機保暖：放內層口袋＋行動電源（要有 3C 標誌）', d: '零下十幾度手機電量會一直掉、甚至直接關機。拍完就收進貼身口袋；行動電源和短充電線放同一個口袋。' },
-    { id: 'bag', t: '一個小背包（放脫下來的外層、暖暖包、水）', d: '進室內脫外套、帽子、手套要有地方放。' }
+  // ---------- 採購清單＋行李清單（打勾存在自己手機） ----------
+  // 迪卡儂價格、貨號：2026-12-05 台灣迪卡儂官網逐項打開確認。衣彬之家：預算，不是店家報價。
+  var DK = 'https://www.decathlon.tw/p/';
+  var BUY = [
+    { id: 'nh900', w: 'tw', must: true, t: 'QUECHUA NH900 極寒外套', sku: '8851248', qty: 1, price: 3749,
+      u: DK + '%E7%94%B7%E6%AC%BE-20-c-%E5%86%AC%E5%AD%A3%E5%81%A5%E8%A1%8C%E9%80%A3%E5%B8%BD%E5%A4%96%E5%A5%97-nh900-%E9%BB%91%E8%89%B2-quechua-8851248.html',
+      d: '官方標示舒適 -20°C、臨界 -40°C（中等速度健行、95% 的人覺得剛好的溫度；臨界不是能久待的溫度）。防水 15,000mm、帽子防暴風雪。試穿時裡面穿著刷毛中層，手舉高不能露腰。' },
+    { id: 'bl500t', w: 'tw', must: true, t: 'WEDZE BL500 加厚保暖內搭衣', sku: '8759460', qty: 2, price: 349,
+      u: DK + '%E7%94%B7%E6%AC%BE%E5%8A%A0%E5%8E%9A%E4%BF%9D%E6%9A%96%E9%80%8F%E6%B0%A3%E6%BB%91%E9%9B%AA%E5%BA%95%E5%B1%A4%E5%85%A7%E6%90%AD%E8%A1%A3-bl-500-%E9%BB%91%E8%89%B2-wedze-8759460.html',
+      d: '貼身層，刷毛 210g/m²，官方沒標溫度。兩件輪流穿。家裡已有發熱衣可少買一件。' },
+    { id: 'bl500p', w: 'tw', must: true, t: 'WEDZE BL500 加厚保暖內搭褲', sku: '8759473', qty: 2, price: 349,
+      u: DK + '%E7%94%B7%E6%AC%BE%E5%8A%A0%E5%8E%9A%E4%BF%9D%E6%9A%96%E9%80%8F%E6%B0%A3%E6%BB%91%E9%9B%AA%E5%BA%95%E5%B1%A4%E5%85%A7%E6%90%AD%E8%A4%B2-bl-500-%E9%BB%91%E8%89%B2-wedze-8759473.html',
+      d: '只是底層，外面一定要再套長褲或雪褲。' },
+    { id: 'mh500', w: 'tw', must: false, t: 'QUECHUA MH500 厚刷毛外套（家裡有厚刷毛就不用買）', sku: '8917587', qty: 1, price: 1499,
+      u: DK + '%E7%94%B7%E6%AC%BE%E7%99%BB%E5%B1%B1%E5%81%A5%E8%A1%8C%E5%88%B7%E6%AF%9B%E5%A4%96%E5%A5%97-mh500-%E7%85%99%E7%87%BB%E7%B6%A0-quechua-8917587.html',
+      d: '官網現價 $1,499（不是先前說的 $900）。NH900 裡面的中層，刷毛 400g/m²；單穿只標 7～10°C，在廣州、回台灣當外套剛好。' },
+    { id: 'sock', w: 'tw', must: true, t: 'WEDZE 中厚度保暖滑雪襪 500', sku: '9026163', qty: 2, price: 299,
+      u: DK + '%E6%88%90%E4%BA%BA%E4%B8%AD%E5%8E%9A%E5%BA%A6%E4%BF%9D%E6%9A%96%E6%BB%91%E9%9B%AA%E8%A5%AA-500-%E9%BB%91%E8%89%B2-wedze-9026163.html',
+      d: '官網現價 $299（不是 $400）。襪底 41% 羊毛。尺寸官方建議寧小勿大。另外 2 雙在衣彬之家買便宜的，湊 4 雙輪流。' },
+    { id: 'glove', w: 'tw', must: true, t: 'KIPRUN Warm+ 500 觸控手套（內層）', sku: '8759607', qty: 1, price: 199,
+      u: DK + '%E6%88%90%E4%BA%BA%E6%AC%BE%E5%8F%AF%E8%A7%B8%E6%8E%A7%E8%9E%A2%E5%B9%95%E8%B7%91%E6%AD%A5%E6%89%8B%E5%A5%97-warm-500-v2-%E9%BB%91%E8%89%B2-%E5%8F%AF%E7%95%B6%E6%BB%91%E9%9B%AA%E5%85%A7%E5%B1%A4%E6%89%8B%E5%A5%97-kiprun-8759607.html',
+      d: '取代原本的 MT500（官方最低只到 -1°C，$499 太貴又不夠暖）。這雙只當內層：拍照時脫掉外層連指手套，手指還能滑手機。外層到衣彬之家買。' },
+    { id: 'hug', w: 'tw', must: true, t: 'QUECHUA HUG 500 面罩脖圍', sku: '8940894', qty: 1, price: 199,
+      u: DK + '%E6%88%90%E4%BA%BA%E5%A4%9A%E5%8A%9F%E8%83%BD%E4%BF%9D%E6%9A%96%E6%BB%91%E9%9B%AA%E9%9D%A2%E7%BD%A9%E8%84%96%E5%9C%8D-hug-500-%E8%97%8D%E9%BB%91%E8%89%B2-quechua-8940894.html',
+      d: '可當脖圍、口罩、頭套。落地一出機場就用得到，所以在台灣買；有了它，衣彬之家的「全包覆面罩」可以不用買。' },
+    { id: 'boot', w: 'hrb', must: true, t: '高筒加厚防水防滑雪地靴', qty: 1, cny: '¥100～180', d: '高筒包住腳踝、內裡加厚、鞋底軟又有深紋。穿著厚羊毛襪試，選大半到一號，腳趾要能動。最便宜那幾款常缺貨，不要只挑最低價。' },
+    { id: 'pants', w: 'hrb', must: true, t: '加厚防風防潑水雪褲', qty: 1, cny: '¥80～120', d: '外層防風防潑水、內層刷毛，褲腳能蓋住雪靴，留空間穿內搭褲。迪卡儂的 SH500 雪地長褲 $1,749 回台灣用不到，所以不在台灣買。' },
+    { id: 'hat', w: 'hrb', must: true, t: '加厚雷鋒帽（護耳帽）', qty: 1, cny: '¥20～40', d: '要能整個蓋住耳朵、內裡厚絨、下巴有扣。帽子＋圍巾＋手套「三件套」有時候 ¥29 就買得到。' },
+    { id: 'mitt', w: 'hrb', must: true, t: '加厚防水連指手套（外層）', qty: 1, cny: '¥40～60', d: '四指合一、大拇指分開最暖；防風防水、袖口長，裡面要塞得進迪卡儂的內層手套。' },
+    { id: 'wsock', w: 'hrb', must: true, t: '加厚羊毛襪', qty: 2, cny: '¥20～40', d: '看標籤的羊毛成分，厚底長筒，穿進雪靴不能太緊（太緊血液不流反而冷）。' },
+    { id: 'pad', w: 'hrb', must: true, t: '暖暖包＋暖足貼', qty: '各 10 片', cny: '¥30～50', d: '在當地買，不用從台灣帶上飛機。貼背後、肚子（隔一層衣服），腳底用暖足貼。冰雪大世界跨年那晚用最多。' },
+    { id: 'cleat', w: 'hrb', must: true, t: '城市冰面防滑鞋套', qty: 1, cny: '¥30～50', d: '套在雪靴外面走結冰的人行道，不用買登山冰爪。進商場、飯店的磁磚地要拿下來，不然更滑。' }
   ];
-  (function renderWarm() {
-    var box = $('warmList');
+  var WHERE = {
+    tw: { h: '🇹🇼 台灣迪卡儂先買（本週）', s: '落地當下就要穿的、貼身的、回台灣還用得到的。到店直接報貨號給店員最快。' },
+    hrb: { h: '🧊 哈爾濱「衣彬之家」買（12/28 抵達後）', s: '雪地專用、只會用這一趟的厚重裝備，在當地買便宜又能試穿。價錢是預算，不是店家報價。' }
+  };
+  var PACK = [
+    { id: 'p-doc', w: 'carry', t: '台胞證＋台灣護照＋手機＋充電線', d: '兩本證件都要，少一本上不了飛機。' },
+    { id: 'p-coat', w: 'carry', t: 'NH900 外套、一套 BL500 衣褲、脖圍、毛帽、內層手套', d: '全部放隨身或穿在身上，萬一托運行李晚到，落地照樣有得穿。12/28 早上在廣州酒店就把 BL500 穿在裡面。' },
+    { id: 'p-power', w: 'carry', t: '行動電源（要有 3C 標誌）只能放隨身', d: '12/28、1/1 是大陸國內線：沒有 3C 標誌的行動電源會被沒收。不能托運。容量、數量以南航當天公告為準。' },
+    { id: 'p-med', w: 'carry', t: '常用藥品', d: '感冒、腸胃、止痛藥。藥水類 100ml 以內才能放隨身。' },
+    { id: 'p-liq', w: 'check', t: '乳液、護手霜、大罐保養品放托運', d: '超過 100ml 的液體、乳霜放隨身會被丟；護唇膏可以隨身。' },
+    { id: 'p-bottle', w: 'check', t: '保溫瓶（空瓶）', d: '過安檢前要倒空。在飯店裝熱水帶出門，在戶外喝熱水差很多。' },
+    { id: 'p-cloth', w: 'check', t: '其他換洗衣物、第二套內搭、毛衣', d: '室內暖氣 20 幾度，室內穿薄長袖就好。' },
+    { id: 'p-sun', w: 'carry', t: '太陽眼鏡、護唇膏、備用毛帽／脖圍', d: '雪地反光很刺眼；帽子、脖圍容易掉，備一頂。' },
+    { id: 'p-room', w: 'check', t: '回程留行李空間（雪靴、雪褲很佔位）', d: '1/1 回程前把雪靴、雪褲收進托運，或在當地丟掉／送人。南航托運以 20 公斤打包最保險。' },
+    { id: 'p-meat', w: 'check', t: '回程別帶肉製品', d: '紅腸、臘腸、肉乾、含肉的伴手禮都不能帶回台灣，初犯罰 20 萬。' }
+  ];
+  var PWHERE = { carry: '🎒 隨身行李／穿在身上', check: '🧳 托運行李' };
+
+  function money(n) { return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function makeChecklist(boxId, KEY, items, groups, groupOf, renderItem, summary) {
+    var box = $(boxId);
     if (!box) return;
-    var KEY = 'harbin2026-warm';
     function get() { try { return JSON.parse(lsGet(KEY) || '{}') || {}; } catch (e) { return {}; } }
     var st = get();
     var pg = el('p', 'muted', '');
-    function upd() { var s2 = get(), k = 0; WARM.forEach(function (w) { if (s2[w.id]) k++; }); pg.textContent = '已準備 ' + k + ' / ' + WARM.length + (k === WARM.length ? '　全部到齊，穿起來吧！' : ''); }
+    function upd() { var s2 = get(), k = 0; items.forEach(function (w) { if (s2[w.id]) k++; }); pg.textContent = summary(k, items.length); }
     box.appendChild(pg);
-    WARM.forEach(function (w) {
-      var row = el('div', 'check' + (st[w.id] ? ' done' : ''));
-      var cb = el('input'); cb.type = 'checkbox'; cb.id = 'wm-' + w.id; cb.checked = !!st[w.id];
-      var body = el('div');
-      var h = el('h3'); var lab = el('label', '', w.t); lab.htmlFor = cb.id; h.appendChild(lab); body.appendChild(h);
-      body.appendChild(el('p', '', w.d));
-      cb.addEventListener('change', function () { var s2 = get(); s2[w.id] = cb.checked; lsSet(KEY, JSON.stringify(s2)); row.classList.toggle('done', cb.checked); upd(); });
-      row.appendChild(cb); row.appendChild(body); box.appendChild(row);
+    Object.keys(groups).forEach(function (g) {
+      var gh = el('div', 'wgroup ' + g);
+      gh.appendChild(el('div', 'wg-h', groups[g].h || groups[g]));
+      if (groups[g].s) gh.appendChild(el('div', 'wg-s', groups[g].s));
+      box.appendChild(gh);
+      items.filter(function (w) { return groupOf(w) === g; }).forEach(function (w) {
+        var row = el('div', 'check' + (st[w.id] ? ' done' : ''));
+        var cb = el('input'); cb.type = 'checkbox'; cb.id = boxId + '-' + w.id; cb.checked = !!st[w.id];
+        var body = el('div');
+        var h = el('h3'); var lab = el('label', '', w.t); lab.htmlFor = cb.id; h.appendChild(lab); body.appendChild(h);
+        renderItem(body, w);
+        cb.addEventListener('change', function () { var s2 = get(); s2[w.id] = cb.checked; lsSet(KEY, JSON.stringify(s2)); row.classList.toggle('done', cb.checked); upd(); });
+        row.appendChild(cb); row.appendChild(body); box.appendChild(row);
+      });
+      if (groups[g].foot) box.appendChild(groups[g].foot());
     });
     upd();
-  })();
+  }
+  var twTotal = BUY.filter(function (b) { return b.w === 'tw'; }).reduce(function (s, b) { return s + b.price * b.qty; }, 0);
+  var twMust = BUY.filter(function (b) { return b.w === 'tw' && b.must; }).reduce(function (s, b) { return s + b.price * b.qty; }, 0);
+  WHERE.tw.foot = function () { return el('p', 'buytotal', '台灣合計 ' + money(twTotal) + '（家裡有厚刷毛、不買 MH500 就是 ' + money(twMust) + '）'); };
+  WHERE.hrb.foot = function () { return el('p', 'buytotal', '衣彬之家預算約 ¥320～540（約台幣 1,450～2,450，¥1＝4.5 元估）。'); };
+  makeChecklist('buyList', 'harbin2026-buy', BUY, WHERE, function (w) { return w.w; }, function (body, w) {
+    var meta = el('div', 'buymeta');
+    if (w.sku) { meta.appendChild(el('span', 'sku copy', w.sku)); }
+    meta.appendChild(el('span', 'bq', '× ' + w.qty));
+    meta.appendChild(el('span', 'bp', w.price ? money(w.price) + (w.qty > 1 ? '／件' : '') : w.cny));
+    if (w.price && !w.must) meta.appendChild(el('span', 'tg opt', '家裡有就省'));
+    body.appendChild(meta);
+    body.appendChild(el('p', '', w.d));
+    if (w.u) addBtns(body, null, [{ l: '迪卡儂商品頁', u: w.u }]);
+  }, function (k, n) { return '已買 ' + k + ' / ' + n + (k === n ? '　全部買齊！' : '') + '　貨號點一下就複製。'; });
+  makeChecklist('packList', 'harbin2026-pack', PACK, PWHERE, function (w) { return w.w; }, function (body, w) {
+    body.appendChild(el('p', '', w.d));
+  }, function (k, n) { return '已打包 ' + k + ' / ' + n + (k === n ? '　可以出發了！' : ''); });
 })();
