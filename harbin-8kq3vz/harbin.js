@@ -1943,7 +1943,7 @@ var R_D4D = [
   function autoMap(x) {
     if (!x.map && (x.cn || x.ll)) x.map = { cn: x.cn, q: x.cn, ll: x.ll, city: x.city };
   }
-  function spanOK(pts) { for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) if (meters(pts[i].ll, pts[j].ll) > 8000) return false; return true; }
+  function spanOK(pts) { var mx = 0; for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) { var m = meters(pts[i].ll, pts[j].ll); if (m > 8000) return false; if (m > mx) mx = m; } return mx >= 40; }
   function cardNum(n) { return el('span', 'cnum', String(n)); }
 
   function addNav(box, p) {
