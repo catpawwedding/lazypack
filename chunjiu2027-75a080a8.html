@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>2027 春酒籌備紀錄</title>
+<meta name="claude:search" content="春酒籌備會議紀錄網頁，給參與討論的主管用手機查看。紅色喜氣版面，最上面是當天流程時間軸，接著是結論、可勾選的待辦清單、摸彩券規則、獎金與遊戲規則。也就是尾牙、春酒的會議記錄與活動流程表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work document for colleagues: conclusions first, every owner and date kept
+   IDEA the red banquet run-sheet card that sits on the emcee's table
+   PICTURE the evening's run of show as one band of stations, prize rounds marked in gold
+   COLOUR banquet red ground band, white paper, gold accent for prize rounds, ink near-black
+   TYPE Noto Sans TC 900 for titles, Noto Sans TC 400/500 for text
+   LAYOUT laptop: title + run of show across full width in the red band; phone: stations stack vertically */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100f);--ink:light-dark(#1d1716,#f3ecea);--red:#b5121b;--redd:light-dark(#8e0d14,#5c0a0e);--gold:#e8b23a;--soft:light-dark(#fbf1ef,#241817);--line:light-dark(#ecd9d6,#3a2826);--mute:light-dark(#6d5f5c,#b8a9a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:var(--red);color:#fff;padding-bottom:clamp(32px,4vw,56px)}
+h1{font-weight:900;font-size:clamp(32px,6vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.meta{opacity:.9;margin:0 0 4px}
+.note{font-size:14px;opacity:.85;margin:0 0 26px}
+.ros{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:0;position:relative;margin-top:8px}
+.ros::before{content:"";position:absolute;left:5%;right:5%;top:21px;height:4px;background:rgba(255,255,255,.35);border-radius:2px}
+.st{position:relative;text-align:center;padding:0 4px}
+.dot{width:46px;height:46px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-weight:900;font-size:17px;background:#fff;color:var(--red);position:relative;box-shadow:0 3px 0 var(--redd)}
+.st.prize .dot{background:var(--gold);color:#4a2c00}
+.st.game .dot{background:#2b1312;color:#fff;border:2px solid #fff}
+.st b{display:block;font-size:15px;line-height:1.3}
+.st small{display:block;font-size:13px;opacity:.85;margin-top:3px;line-height:1.35}
+.tm{display:block;font-size:13px;font-weight:700;color:var(--gold);margin-bottom:2px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.lg1::before{background:#fff}.lg2::before{background:var(--gold)}.lg3::before{background:#2b1312;border:2px solid #fff}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px) 0}
+nav a{flex:none;padding:13px 12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-bottom-color:var(--red);outline:none}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:900;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.lede{color:var(--mute);margin:0 0 20px}
+h3{font-size:19px;margin:26px 0 8px}
+section+section{border-top:1px solid var(--line)}
+ul.dec{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+ul.dec li{padding:12px 0 12px 22px;position:relative;border-bottom:1px solid var(--line)}
+ul.dec li::before{content:"";position:absolute;left:0;top:21px;width:10px;height:10px;background:var(--red);border-radius:2px}
+ul.plain{padding-left:1.2em;margin:0}
+ul.plain li{margin:6px 0}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.todo input{width:24px;height:24px;margin:2px 10px;accent-color:var(--red);cursor:pointer}
+.todo label{cursor:pointer}
+.todo li.done label{text-decoration:line-through;color:var(--mute)}
+.who{font-size:14px;color:var(--mute);display:block;margin-top:2px}
+.due{font-size:14px;font-weight:700;color:var(--red);white-space:nowrap;text-align:right}
+.tbd{background:var(--soft);color:var(--red);padding:1px 6px;border-radius:4px;font-size:13px;font-weight:700;white-space:nowrap}
+.tic{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin:8px 0 6px}
+.tk{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tk strong{display:block;font-size:26px;font-weight:900;color:var(--red);line-height:1.2;white-space:nowrap}
+.tk span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:700;background:var(--soft)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;background:var(--red);border-radius:4px;opacity:.8}
+.cap{font-size:13px;color:var(--mute);margin-top:8px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--bg)}
+.card h3{margin-top:0}
+.card .prize{font-weight:900;color:var(--red)}
+.foot{background:var(--soft);color:var(--mute);font-size:14px}
+@media(max-width:900px){.ros{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:22px}.ros::before{display:none}}
+@media(max-width:720px){ul.dec,.two,.games{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.ros{grid-template-columns:minmax(0,1fr);row-gap:0}
+.st{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 14px;text-align:left;padding:0 0 14px;align-items:start}
+.st::after{content:"";position:absolute;left:21px;top:46px;bottom:0;width:4px;background:rgba(255,255,255,.35)}
+.st:last-child::after{display:none}
+.dot{margin:0;grid-row:span 3}
+.todo li{grid-template-columns:40px minmax(0,1fr)}
+.due{grid-column:2;text-align:left}
+table{font-size:14px}th,td{padding:6px 6px}
+}
+@media(prefers-reduced-motion:no-preference){.dot{transition:transform .2s}.st:hover .dot{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<h1>2027 春酒籌備會議紀錄</h1>
+<p class="meta">2026/12/08（二）下午 13:21 起，約 83 分鐘｜籌備主管群</p>
+<p class="note">依會議錄音整理。標「待確認」的地方請在場的人幫忙確認或更正。</p>
+<div class="ros" id="ros"></div>
+<div class="legend"><span class="lg1">流程</span><span class="lg2">抽獎</span><span class="lg3">遊戲</span></div>
+</div>
+</header>
+
+<nav aria-label="段落"><div class="wrap">
+<a href="#sum">結論</a><a href="#todo">待辦</a><a href="#ticket">摸彩券與獎金</a><a href="#games">遊戲</a><a href="#theme">主題與表演</a><a href="#promo">宣傳</a><a href="#other">其他</a>
+</div></nav>
+
+<section class="band" id="sum"><div class="wrap">
+<h2>今天定了七件事</h2>
+<p class="lede">獎項細節要等 12 月業績結算，1 月再開一次會定案。</p>
+<ul class="dec">
+<li>春酒只抽獎和同樂，不頒獎（頒獎在季會已經完成）。</li>
+<li>摸彩券看業績發：每 30 萬一張；沒到 30 萬的人沒有摸彩券，但每人都有刮刮樂。主管一人一張。</li>
+<li>總獎金從去年七十多萬，目標壓到 50 萬以內；省下來的錢約 5～6 萬挪去請表演。</li>
+<li>流程初稿定案：報到、開場，抽獎分 4 輪，中間穿插 2 個遊戲和表演（上方時間軸）。</li>
+<li>主持人沿用去年那位，反應好、CP 值高。</li>
+<li>變裝主題方向是「電影角色」，每家店一部電影的風格。</li>
+<li>主題選項 12/15～16 定好，12/17 主管會議讓其他主管投票。</li>
+</ul>
+</div></section>
+
+<section class="band" id="todo"><div class="wrap">
+<h2>待辦事項 11 項</h2>
+<p class="lede">勾選只記在你自己的手機上，方便自己追進度。</p>
+<ul class="todo" id="todos"></ul>
+</div></section>
+
+<section class="band" id="ticket"><div class="wrap">
+<h2>摸彩券看業績發，總獎金壓到 50 萬內</h2>
+<div class="tic">
+<div class="tk"><strong>30 萬 1 張</strong><span>60 萬 2 張、90 萬 3 張，以此類推</span></div>
+<div class="tk"><strong>約 260 張</strong><span>會中試算 281 張，扣重複約 260～266 張</span></div>
+<div class="tk"><strong>50 萬以內</strong><span>去年七十多萬，約省 24 萬</span></div>
+<div class="tk"><strong>4 輪</strong><span>小獎 3 輪、大獎 1 輪</span></div>
+</div>
+<div class="two">
+<div>
+<h3>規則</h3>
+<ul class="plain">
+<li>沒到 30 萬：沒有摸彩券，每人一張刮刮樂（參加獎，一張約 100 元）。</li>
+<li>主管一人一張，跟去年一樣。</li>
+<li>同名不同店的業績要合併算。12 月還沒結算，張數還會增加。</li>
+<li>業績 120 萬以上另外進大獎區（8,000 元以上的獎），跟去年做法一樣。</li>
+<li>小獎區（1,000～3,000 元）：有券的人要幾乎都中。</li>
+<li>大獎區：中獎率抓 6～7 成，金額可以拉高一點。</li>
+<li>小獎用電腦抽（快）；大獎用實體抽，做成球或扭蛋，有臨場感。</li>
+<li>抽的順序不要讓業務看出大小獎分區，例如現場先抽 8,000 再抽 10,000。</li>
+</ul>
+</div>
+<div>
+<h3>去年獎項（參考）</h3>
+<div class="scroll"><table id="prize"><thead><tr><th class="n">金額</th><th class="n">數量</th><th class="n">小計</th><th style="width:30%"></th></tr></thead><tbody></tbody></table></div>
+<p class="cap" id="ptotal"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="games"><div class="wrap">
+<h2>兩個遊戲</h2>
+<p class="lede">獎金是初步金額，總預算算出來後可能再調。</p>
+<div class="games">
+<div class="card">
+<h3>遊戲 1：喝酒比賽</h3>
+<p class="prize">前三名 5,000／3,000／1,000</p>
+<ul class="plain">
+<li>自由參加。用吸管喝，手不能碰杯子，最公平也不會灑出來。</li>
+<li>比賽前不先公布獎金。</li>
+<li>規則先講清楚，避免有人整晚不喝、專門留給比賽。</li>
+<li>酒和酒杯要先問餐廳能不能提供。</li>
+</ul>
+</div>
+<div class="card">
+<h3>遊戲 2：按秒數（全場一起玩）</h3>
+<p class="prize">一名，約 6,000</p>
+<ul class="plain">
+<li>主持人在台上用碼表按出一個秒數，例如 1 分 05 秒。</li>
+<li>全場用自己手機的碼表按，最接近的人舉手上台。</li>
+<li>決賽統一用台上那一支按，大家都看得到，最接近的贏。</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="theme"><div class="wrap">
+<h2>主題走電影角色，主持人沿用去年</h2>
+<div class="two">
+<div>
+<h3>變裝主題</h3>
+<ul class="plain">
+<li>每家店選一部電影的風格，避免一百多人撞同一個角色。會中舉例：漫威、超人特攻隊、角頭、警察故事。</li>
+<li>今天幾位先出選項，12/15～16 定好，12/17 主管會議給其他主管投票（只投票，不重開討論）。</li>
+<li>不拉全部秘書討論，避免意見太多收不了；可拉一位秘書一起想。</li>
+</ul>
+</div>
+<div>
+<h3>主持與表演</h3>
+<ul class="plain">
+<li>主持人一定要請，沿用去年那位，不需要另外請接待。</li>
+<li>表演預算約 5～6 萬，錢從省下來的獎金挪過來；有名的表演一場至少 5～6 萬起跳。</li>
+<li>沒找到合適的表演，就請主持人唱歌串場。</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="promo"><div class="wrap">
+<h2>讓一百多個臉書一起曝光</h2>
+<ul class="dec">
+<li><b>FB 分享抽獎：</b>春酒前一週發預告文，大家照每週一的習慣分享，當天抽出來。</li>
+<li><b>現場發文加碼：</b>自己發文（拍表演、團體照，要標記）的人找秘書登記，再多拿一張摸彩券。</li>
+<li><b>拍照背板：</b>做一面讓大家拍照打卡，不做花牆（太貴）。</li>
+<li><b>攝影：</b>去年現場拍的跟不上，要不要另外請，待決定。</li>
+</ul>
+</div></section>
+
+<section class="band" id="other"><div class="wrap">
+<h2>其他（會中順帶討論）</h2>
+<ul class="plain">
+<li><b>代書贊助：</b>明年起改成「代書贊助金統一大家抽」，各店另外想多要的，由各店自己跟代書談；今年照年初講好的，不臨時改。<span class="tbd">待確認</span></li>
+<li><b>季會頒獎（不是春酒）：</b>易拉展只有一組，第四季和年度前十要中場休息 5～10 分鐘換；年度前十有破百萬的直接標「百萬」，不另外做。週四主管會議再確認要做哪些物料。</li>
+</ul>
+</div></section>
+
+<footer class="band foot"><div class="wrap">以上如有遺漏或聽錯的地方，請直接在群組回覆更正。</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ros=[
+["流程","17:00","進場報到","發摸彩券＋刮刮樂"],
+["流程","","開場","主持人、介紹嘉賓與代書、長官致詞（待確認）"],
+["流程","","主持人唱歌","暖場"],
+["抽獎","","抽獎第 1 輪","小獎，電腦抽"],
+["遊戲","","喝酒比賽","遊戲 1"],
+["抽獎","","抽獎第 2 輪","小獎"],
+["流程","約 18:30","表演","時間待排"],
+["抽獎","","抽獎第 3 輪","加 FB 分享抽獎"],
+["遊戲","","按秒數","遊戲 2"],
+["抽獎","約 20:00","大獎","120 萬以上，實體抽"]];
+document.getElementById("ros").innerHTML=ros.map((r,i)=>{
+const cls=r[0]==="抽獎"?"st prize":r[0]==="遊戲"?"st game":"st";
+return `<div class="${cls}"><div class="dot">${i+1}</div>${r[1]?`<span class="tm">${esc(r[1])}</span>`:""}<b>${esc(r[2])}</b><small>${esc(r[3])}</small></div>`}).join("");
+
+const todos=[
+["整理 2～3 個變裝主題選項（電影角色，一家店一部電影），可找一位秘書一起想","待指派","12/15～16"],
+["12/17 主管會議：主題選項交給其他主管投票","主辦主管","12/17"],
+["聯絡去年的主持人：拿聯絡方式、問春酒檔期與報價（會中已先打電話要聯絡方式）","待指派","盡快，春酒檔期搶手"],
+["用業績表試算摸彩券總張數（同名不同店合併、主管一人一張）","待指派","12 月結算後"],
+["依張數回推獎項配置：總獎金 50 萬內，小獎區人人有中、大獎區中獎率 6～7 成","待指派","1 月開會前"],
+["召開第二次籌備會：定獎項張數、每輪抽幾張","主辦主管","1 月"],
+["問餐廳：當天酒、酒杯是否由餐廳提供","待指派","定場地後"],
+["找表演（預算約 4～6 萬，約一小時內）；沒找到就請主持人唱歌串場","待指派","1 月前"],
+["設計拍照背板、抽獎螢幕畫面（顯示正在抽什麼獎）、FB 分享抽獎預告文","待指派","春酒前 2 週"],
+["確認代書贊助：金額、當天要不要上台講話或抽一個獎","待指派","1 月"],
+["決定是否另外請攝影（去年現場拍的跟不上）","待指派","1 月"]];
+const KEY="cj2027-todo";
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const ul=document.getElementById("todos");
+ul.innerHTML=todos.map((t,i)=>{const id="t"+(i+1),on=done[id];
+const who=t[1]==="待指派"?`<span class="tbd">負責人待指派</span>`:`負責：${esc(t[1])}`;
+return `<li class="${on?"done":""}"><input type="checkbox" id="${id}" ${on?"checked":""}><label for="${id}">${i+1}. ${esc(t[0])}<span class="who">${who}</span></label><span class="due">${esc(t[2])}</span></li>`}).join("");
+ul.addEventListener("change",e=>{const c=e.target;if(c.type!=="checkbox")return;done[c.id]=c.checked;c.closest("li").classList.toggle("done",c.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(err){}});
+
+const prize=[[1000,60],[2000,150],[3000,30],[3600,15],[6000,5],[8000,17],[10000,1],[16000,2],[30000,1]];
+const max=Math.max(...prize.map(p=>p[0]*p[1]));
+const fmt=n=>n.toLocaleString("zh-TW");
+document.querySelector("#prize tbody").innerHTML=prize.map(p=>`<tr><td class="n">${fmt(p[0])}</td><td class="n">${p[1]}</td><td class="n">${fmt(p[0]*p[1])}</td><td><div class="bar" style="width:${(p[0]*p[1]/max*100).toFixed(1)}%"></div></td></tr>`).join("");
+const tot=prize.reduce((a,p)=>a+p[0]*p[1],0),cnt=prize.reduce((a,p)=>a+p[1],0);
+document.getElementById("ptotal").textContent=`依錄音整理：共 ${cnt} 個獎、加總約 ${fmt(tot)} 元，跟會中講的「七十多萬」接近；正式數字以去年帳務為準。`;
+}
+</script>
+</body>
+</html>
