@@ -1,6 +1,6 @@
 {
   "version": "2026-08-29",
-  "updated": "2026-12-01",
+  "updated": "2026-12-13",
   "note": "暗號唯一真相源。三邊共讀：寫稿 skill／本機 keyword_reply.py／雲端巡留言 routine。",
   "rules": [
     "🔴 不在這張表上、或 status != ready 的暗號，一律不准在第一則留言下——改兩行版（二選一問句＋補一刀）。",
@@ -575,6 +575,17 @@
       "verified": "2026-12-01",
       "reply": "給你🙌 退伍金或月退，扣掉房貸每個月還剩多少，這個試算一次算給你看：\nhttps://tools.cathome.tw/veteran-loan\n算完不確定怎麼排的，加 LINE 把退伍年份跟目前每個月繳多少給我，我幫你一起看：https://line.me/R/ti/p/@056ohivi",
       "approved": "2026-12-01 軍師 Theo 審過＋喵爸核准"
+    },
+    {
+      "key": "撥款",
+      "type": "deliver",
+      "topic": "銀行排撥／撥款日",
+      "promise": "排撥自保懶人包",
+      "asset": "https://pack.cathome.tw/paibo/",
+      "status": "ready",
+      "verified": "2026-12-13",
+      "reply": "懶人包在這，簽約那天要押的排撥但書、對保前問銀行的 5 句、差幾天的試算都在裡面：\nhttps://pack.cathome.tw/paibo/\n最多人漏的是第 1 條，交屋日只寫死一個日期，銀行一排隊，遲延利息就算在你頭上\n合約還沒簽的，加 LINE 跟我說你的狀況，我幫你看排撥這段要怎麼寫：https://line.me/R/ti/p/@056ohivi",
+      "reply_approved": "2026-12-13"
     }
   ]
 }
