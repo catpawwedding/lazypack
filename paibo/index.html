@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>排撥自保懶人包 · 中壢專業房仲 喵爸</title>
+<meta name="description" content="銀行撥款排隊，合約上的交屋日不會等。簽約那天先押排撥但書、對保前問清楚撥款日、拿到日期先算差幾天，已經卡住的怎麼談。">
+<meta property="og:title" content="排撥自保懶人包 · 中壢專業房仲 喵爸">
+<meta property="og:description" content="核准不等於撥款。簽約那天多寫一行字，交屋日就不會被銀行排隊拖垮。">
+<meta property="og:url" content="https://pack.cathome.tw/paibo/">
+<meta property="og:image" content="https://pack.cathome.tw/assets/logo@2x.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", sans-serif;
+    background: #FAF8F4; color: #2C2A26; line-height: 1.75; -webkit-font-smoothing: antialiased; font-size: 16px; }
+  .container { max-width: 640px; margin: 0 auto; padding: 24px 20px 120px; }
+  .brand-header { text-align: center; padding: 16px 0 28px; border-bottom: 2px solid #FCE4E1; margin-bottom: 28px; }
+  .brand-header .brand-logo { width: 72px; height: 72px; display: block; margin: 0 auto 10px; }
+  .brand-header .brand-name { font-size: 15px; color: #2C2A26; font-weight: 700; letter-spacing: 1px; }
+  .brand-header .brand-name .accent { color: #D9342B; }
+  .header { text-align: center; margin-bottom: 24px; }
+  .header h1 { font-size: 32px; font-weight: 800; color: #2C2A26; line-height: 1.3; margin-bottom: 14px; }
+  .header h1 .highlight { background: linear-gradient(180deg, transparent 60%, #FFE5A0 60%); padding: 0 4px; }
+  .subtitle { font-size: 17px; color: #6B6660; line-height: 1.6; }
+  .hero { margin: 0 auto 28px; display:block; width:100%; max-width:420px; }
+  .gap { background:#FFF; border-radius:14px; padding:20px 18px 16px; margin:0 0 28px; box-shadow:0 2px 12px rgba(0,0,0,0.05); }
+  .gap-row { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .gap-lbl { flex:none; width:84px; font-size:14.5px; font-weight:700; color:#2C2A26; }
+  .gap-bar { flex:1; height:18px; background:#F1ECE3; border-radius:9px; overflow:hidden; display:flex; }
+  .seg-ok { background:#B89968; } .seg-wait { background:#D9342B; }
+  .gap-val { flex:none; width:64px; text-align:right; font-size:14.5px; font-weight:700; color:#2C2A26; } .gap-val.red { color:#D9342B; }
+  .gap-sum { margin-top:6px; padding-top:12px; border-top:1px dashed #E3DACB; font-size:16px; line-height:1.8; color:#2C2A26; text-align:center; }
+  .gap-sum b { color:#D9342B; font-size:22px; font-family:"Helvetica Neue",Arial,sans-serif; }
+  .gap-src { margin-top:8px; font-size:12.5px; color:#6B6660; text-align:center; }
+  .cta-photo { display:block; width:100%; max-width:420px; margin:0 auto 18px; border-radius:12px; }
+  .intro { background: #FFF; padding: 20px 22px; margin-bottom: 36px;
+    border-radius: 6px; font-size: 16px; color: #4A463F; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .points { display: flex; flex-direction: column; gap: 18px; margin-bottom: 36px; }
+  .point-card { background: #FFF; border-radius: 14px; padding: 28px 24px 26px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); position:relative; }
+  .point-card.key { border: 2px solid #D9342B; }
+  .key-tag { display:inline-block; background:#D9342B; color:#FFF; font-size:13px; font-weight:700; padding:3px 12px; border-radius:999px; margin-bottom:10px; }
+  .point-icon { position:absolute; top:22px; right:20px; width:38px; height:38px; opacity:.9; }
+  .point-number { font-size: 36px; font-weight: 900; color: #D9342B; line-height: 1; letter-spacing: -1px;
+    margin-bottom: 8px; font-family: "Helvetica Neue", "Arial", sans-serif; }
+  .point-number-bar { display: block; width: 36px; height: 3px; background: #D9342B; margin-bottom: 16px; border-radius: 2px; }
+  .point-title { font-size: 20px; font-weight: 700; color: #2C2A26; margin-bottom: 12px; line-height: 1.4; padding-right:46px; }
+  .point-body { font-size: 16px; color: #4A463F; line-height: 1.75; }
+  .point-body strong { color: #D9342B; font-weight: 700; }
+  .point-body ul { margin: 12px 0 0 20px; }
+  .point-body li { margin-bottom: 8px; }
+  .point-example { margin-top: 14px; padding: 14px 16px; background: #FFF5E0; border-radius: 10px;
+    font-size: 16px; color: #6B5230; border-left: 3px solid #F5B946; }
+  .point-example::before { content: "💡 "; }
+  .clause { margin-top: 16px; background: #FDF6EE; border: 1px dashed #B89968; border-radius: 12px; padding: 16px 16px 14px; }
+  .clause .lbl { font-size: 14px; color: #5E5750; margin-bottom: 8px; }
+  .clause .txt { font-size: 16px; color: #2C2A26; line-height: 1.8; font-weight: 600; }
+  .copy-btn { margin-top: 12px; background: #2C2A26; color: #FFF; border: none; border-radius: 999px; padding: 10px 22px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .checkrow { display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px dashed #EDE7DC; }
+  .checkrow:last-child { border-bottom:none; }
+  .checkbox { flex:none; width:22px; height:22px; border:2px solid #D9342B; border-radius:6px; margin-top:3px; }
+  .checkrow .t { font-size:16px; line-height:1.6; }
+  .checkrow .t b { display:block; color:#2C2A26; font-weight:700; margin-bottom:2px; }
+  .checkrow .t span { color:#5E5750; font-size:15px; }
+  .calc { margin-top: 16px; background: #FDF6EE; border-radius: 12px; padding: 16px; }
+  .calc label { display:block; font-size: 15px; color: #4A463F; font-weight: 700; margin: 10px 0 6px; }
+  .calc label:first-child { margin-top: 0; }
+  .calc input { width: 100%; font-size: 17px; padding: 11px 12px; border: 1.5px solid #E3DACB; border-radius: 10px; background: #FFF; color: #2C2A26; -moz-appearance: textfield; }
+  .calc input::-webkit-outer-spin-button, .calc input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .calc .unit { font-size: 14px; color: #5E5750; font-weight: 400; }
+  .calc-out { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #E3DACB; font-size: 15.5px; line-height: 1.8; }
+  .calc-out .big { font-size: 30px; font-weight: 900; color: #D9342B; font-family: "Helvetica Neue", Arial, sans-serif; }
+  .calc-note { margin-top: 8px; font-size: 13.5px; color: #5E5750; line-height: 1.6; }
+  .conclusion { background: linear-gradient(135deg, #2C2A26 0%, #3D3833 100%); color: #FAF8F4; padding: 28px 24px;
+    border-radius: 14px; text-align: center; font-size: 19px; font-weight: 600; line-height: 1.6; margin-bottom: 32px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .conclusion .accent { color: #FFD06A; }
+  .cta-section { margin-bottom: 36px; }
+  .community-cta { background: linear-gradient(135deg, #D9342B 0%, #B89968 100%); color: #FFF; padding: 32px 24px;
+    border-radius: 18px; text-align: center; margin-bottom: 16px; box-shadow: 0 6px 20px rgba(217,52,43,0.2); }
+  .community-cta h3 { font-size: 22px; font-weight: 800; margin-bottom: 14px; }
+  .community-cta p { font-size: 15px; line-height: 1.7; margin-bottom: 20px; opacity: 0.95; }
+  .community-cta .cta-button { display: inline-block; background: #FFF; color: #2C2A26; padding: 14px 32px;
+    border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  .card-cta { background: #FFF; border: 2px solid #2C2A26; color: #2C2A26; padding: 26px 24px; border-radius: 18px; text-align: center; }
+  .card-cta h3 { font-size: 20px; font-weight: 700; margin-bottom: 16px; }
+  .card-cta .cta-button { display: inline-block; background: #2C2A26; color: #FFF; padding: 13px 30px;
+    border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px; }
+  .brand-footer { text-align: center; padding-top: 32px; border-top: 2px solid #FCE4E1; }
+  .brand-footer .footer-logo { width: 44px; height: 44px; display: block; margin: 0 auto 8px; opacity: 0.85; }
+  .brand-footer .footer-name { font-size: 13px; color: #6B6660; letter-spacing: 1px; margin-bottom: 4px; }
+  .brand-footer .footer-name .accent { color: #D9342B; font-weight: 700; }
+  .brand-footer .footer-date { font-size: 12.5px; color: #6B6660; }
+  .floating-actions { position: fixed; right: 16px; bottom: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 999; }
+  .floating-actions a { width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.25); text-decoration: none; transition: transform 0.2s; }
+  .floating-actions a:active { transform: scale(0.92); }
+  .floating-actions .fab-line { background: #06C755; }
+  .floating-actions .fab-phone { background: #D9342B; }
+  .floating-actions a svg { width: 28px; height: 28px; fill: #FFF; }
+  @media (min-width: 768px) {
+    body { font-size: 17px; }
+    .container { padding: 32px 24px 56px; }
+    .header h1 { font-size: 38px; }
+    .point-title { font-size: 22px; }
+    .point-body { font-size: 17px; }
+    .point-number { font-size: 42px; }
+    .brand-header .brand-logo { width: 80px; height: 80px; }
+    .floating-actions { right: 24px; bottom: 24px; }
+    .floating-actions a { width: 64px; height: 64px; }
+    .floating-actions a svg { width: 32px; height: 32px; }
+  }
+</style>
+<script src="https://hub.cathome.tw/line-escape.js" defer></script>
+</head>
+<body>
+<div class="container">
+<div class="brand-header"><img src="https://pack.cathome.tw/assets/logo.png" srcset="https://pack.cathome.tw/assets/logo@2x.png 2x" alt="中壢專業房仲喵爸" class="brand-logo"><div class="brand-name">中壢專業房仲 <span class="accent">喵爸</span></div></div>
+<div class="header"><h1>排撥<span class="highlight">自保</span>懶人包</h1><p class="subtitle">銀行排隊不是你的錯，但交屋日寫在你的合約上。</p></div>
+
+<div class="gap">
+<div class="gap-row"><div class="gap-lbl">合約交屋日</div><div class="gap-bar"><span class="seg seg-ok" style="width:28%"></span></div><div class="gap-val">第 30 天</div></div>
+<div class="gap-row"><div class="gap-lbl">銀行撥款日</div><div class="gap-bar"><span class="seg seg-ok" style="width:28%"></span><span class="seg seg-wait" style="width:72%"></span></div><div class="gap-val red">第 120 天</div></div>
+<div class="gap-sum">晚 <b>90</b> 天，同樣 800 萬尾款<br>照內政部範本算，遲延利息約 <b>14 萬</b><br>新聞裡地政士講的違約金，是 <b>60 到 70 萬</b></div>
+<div class="gap-src">假設試算；60 到 70 萬出自 TVBS 2026/12/11 報導</div>
+</div>
+
+<div class="intro">12 月 9 號晚上，我在一組買方的案件紀錄只打了一行字：「明天對保，銀行無排撥。」那組運氣好，錢不用排隊。同一週新聞報的，是撥款排到明年的買方。貸款核准，是銀行說要借你；撥款，才是錢真的進來。中間卡了排隊，合約上的交屋日不會跟著往後挪。這份照時間順序排好，第一條最重要，簽約前先看。</div>
+
+<div class="points">
+
+<div class="point-card key"><svg class="point-icon" viewBox="0 0 24 24" fill="none" stroke="#D9342B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14h8"/><path d="M8 18h5"/></svg><div class="point-number">01</div><span class="point-number-bar"></span><div class="point-title">簽約那天，就把排撥但書押進去</div><div class="point-body">排撥這件事，<strong>簽約那天就要寫進合約</strong>，不是等銀行通知了才來談。簽約那天寫，只要多一行字；交屋日過了才想到，就要拿違約金去談。<ul><li><strong>交屋日不要只寫死一個日期</strong>，例如簽約後 30 天。內政部的範本第十點本來就有一格「貸款撥付日」，可以約定撥款那天交屋，請代書幫你勾。</li><li><strong>再加一段排撥但書</strong>，把「銀行作業延遲誰負責」講清楚，買賣雙方都簽名。</li><li><strong>屋主也是受益人</strong>。他可能等這筆尾款去付下一間，先講清楚，他才有時間排自己的錢。</li></ul>
+<div class="clause"><div class="lbl">但書參考方向（實際文字請代書依你的合約調整）</div><div class="txt" id="clauseText">如因銀行、公股銀行或公部門作業延遲，致貸款撥付日晚於約定交屋日，雙方同意依實際撥付日順延交屋，互不追討遲延利息或違約金，亦不得據此解除契約，其餘依原契約履行。</div><button class="copy-btn" type="button" onclick="copyClause()">複製這段給代書</button></div>
+<div class="point-example">這段是方向，不是範本條文。每一間的付款方式、貸款成數、屋主的狀況都不一樣，簽約前把這段拿給代書，請他寫成適合你這份合約的版本。</div></div></div>
+
+<div class="point-card"><svg class="point-icon" viewBox="0 0 24 24" fill="none" stroke="#D9342B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg><div class="point-number">02</div><span class="point-number-bar"></span><div class="point-title">對保前，問銀行承辦這 5 句</div><div class="point-body">對保，是跟銀行簽借款的約。核准通知通常不會寫撥款日，<strong>要自己開口問</strong>。對保前打給承辦，照這張問一輪。<div class="checkrow"><div class="checkbox"></div><div class="t"><b>我這件撥款排到哪一天，有沒有排撥</b><span>排撥，就是銀行的錢要排隊才撥得下來。請他給日期，不要只說「很快」。</span></div></div><div class="checkrow"><div class="checkbox"></div><div class="t"><b>對保完，大概幾個工作天可以撥</b><span>對保、設定、撥款是三個步驟，每一步都要時間。</span></div></div><div class="checkrow"><div class="checkbox"></div><div class="t"><b>撥款前還要補什麼文件</b><span>缺一張就再等一輪，先問清楚一次補齊。</span></div></div><div class="checkrow"><div class="checkbox"></div><div class="t"><b>如果日期再延，會不會主動通知我、找誰問</b><span>把承辦的名字、電話記下來。</span></div></div><div class="checkrow"><div class="checkbox"></div><div class="t"><b>這個撥款日，可以用簡訊或 Email 給我嗎</b><span>口頭講的日期，延了沒有證據。有書面，後面跟屋主談才有東西可以拿出來。</span></div></div>
+<div class="point-example">還沒簽約的，看屋階段就可以先問兩、三家銀行「現在有沒有排撥」。答案不一樣，你挑銀行就有依據。</div></div></div>
+
+<div class="point-card"><svg class="point-icon" viewBox="0 0 24 24" fill="none" stroke="#D9342B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2"/><path d="M14 11h2"/><path d="M8 15h2"/><path d="M14 15h2"/></svg><div class="point-number">03</div><span class="point-number-bar"></span><div class="point-title">拿到撥款日，先算差幾天</div><div class="point-body">拿到日期，回頭對合約上的交屋日。<strong>差幾天先算出來</strong>，算完就知道這件事要不要現在跟屋主講。<div class="calc">
+<label for="dHand">合約上的交屋日</label><input type="date" id="dHand">
+<label for="dPay">銀行給的撥款日</label><input type="date" id="dPay">
+<label for="amt">交屋時要付的金額 <span class="unit">（萬元，通常是尾款）</span></label><input type="text" inputmode="decimal" id="amt" placeholder="例如 800" autocomplete="off">
+<div class="calc-out" id="calcOut">填好上面三格，這裡會出現差幾天、照內政部範本大概要付多少遲延利息。</div>
+<div class="calc-note">試算照內政部成屋買賣定型化契約應記載事項第十二點：買方逾期達 5 日仍未付清，從應付款那天起，每日按萬分之二算遲延利息。實際以你合約寫的為準；合約另外約定違約金的，數字可能高很多。</div>
+</div>
+<div class="point-example">晚 3 天跟晚 3 個月是兩件事。晚幾天，打個電話先講好就行；晚好幾個月，就要用第 4 條的做法，白紙黑字談。</div></div></div>
+
+<div class="point-card"><svg class="point-icon" viewBox="0 0 24 24" fill="none" stroke="#D9342B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><div class="point-number">04</div><span class="point-number-bar"></span><div class="point-title">已經簽約又延撥，照這 3 步談</div><div class="point-body">合約已經簽了、銀行才說要排隊，先別慌，也別拖。<ul><li><strong>第一時間通知屋主</strong>，用 LINE 或簡訊講，留下紀錄。拖到交屋日當天才說，屋主的下一步全被打亂，最難談。</li><li><strong>拿出銀行的書面撥款通知</strong>，讓屋主看到不是你在拖，是銀行在排。</li><li><strong>請代書出面，簽一份補充協議</strong>，把新的交屋日、這段期間誰負擔什麼寫清楚，雙方簽名。</li></ul>
+<div class="point-example">銀行一直給不出日期，先向銀行本身申訴，留下紀錄。還是卡住，可以打金管會的 1998 金融服務專線反映（上班時間）。向銀行申訴超過 30 天沒回覆、或不接受處理結果，才能再找金融消費評議中心。</div></div></div>
+
+</div>
+
+<div class="conclusion">核准，是銀行說要借你。<br>撥款，才是錢真的進來。<br><span class="accent">合約要寫在前面，不是寫在出事之後。</span></div>
+
+<div class="cta-section"><img class="cta-photo" src="https://pack.cathome.tw/cathome-media/photo1.jpg" alt="喵爸在屋主家現場檢查" loading="lazy"><div class="community-cta"><h3>合約簽之前，先給我看一眼</h3><p>每一份合約的交屋日、付款方式、違約條款都不一樣，差一行字結果就不同。<br>把合約或你的狀況丟給我，我幫你看排撥這段有沒有寫到，不用先講你要不要買。</p><a href="https://line.me/R/ti/p/@056ohivi" class="cta-button" target="_blank" rel="noopener">加 LINE 傳合約給喵爸看 →</a></div><div class="card-cta"><h3>自己先玩玩看</h3><p style="font-size:14px;line-height:1.6;margin:0 0 16px;opacity:.78">房貸試算、青安資格、學區地圖、垃圾車時間，十幾個工具不用註冊</p><a href="https://tools.cathome.tw" class="cta-button" target="_blank" rel="noopener">免費工具箱 →</a></div></div>
+
+<div class="brand-footer"><img src="https://pack.cathome.tw/assets/logo.png" srcset="https://pack.cathome.tw/assets/logo@2x.png 2x" alt="中壢專業房仲喵爸" class="footer-logo"><div class="footer-name">中壢專業房仲 <span class="accent">喵爸</span></div><div class="footer-date">2026.12.13</div><div style="font-size:12.5px;color:#6B6660;margin-top:10px;line-height:1.6;">本頁依內政部成屋買賣定型化契約應記載及不得記載事項整理，實際以你的合約、銀行通知與代書意見為準</div></div>
+</div>
+
+<div class="floating-actions"><a href="https://line.me/R/ti/p/@056ohivi" class="fab-line" target="_blank" rel="noopener" aria-label="加 LINE 私訊喵爸"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a href="tel:0925842111" class="fab-phone" aria-label="撥打電話給喵爸"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a></div>
+
+<script>
+function copyClause(){
+  var t = document.getElementById('clauseText').innerText;
+  var b = document.querySelector('.copy-btn');
+  function done(){ b.textContent = '已複製'; setTimeout(function(){ b.textContent = '複製這段給代書'; }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, fallback); } else { fallback(); }
+  function fallback(){ var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch(e) {} document.body.removeChild(ta); }
+}
+(function(){
+  var dH = document.getElementById('dHand'), dP = document.getElementById('dPay'), am = document.getElementById('amt'), out = document.getElementById('calcOut');
+  function parse(v){ if(!v) return null; var p = v.split('-'); return Date.UTC(+p[0], +p[1]-1, +p[2]); }
+  function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
+  function run(){
+    var h = parse(dH.value), p = parse(dP.value);
+    var a = parseFloat(String(am.value).replace(/[^0-9.]/g,''));
+    if (h === null || p === null) { out.innerHTML = '填好上面三格，這裡會出現差幾天、照內政部範本大概要付多少遲延利息。'; return; }
+    var days = Math.round((p - h) / 86400000);
+    if (days <= 0) { out.innerHTML = '撥款日在交屋日當天或之前，<b>時間上來得及</b>。還是建議把撥款日的書面通知留好。'; return; }
+    var html = '撥款比交屋日晚 <span class="big">' + days + '</span> 天';
+    if (days < 5) { html += '<br>還在 5 日內，照範本還不會開始計遲延利息。現在就先跟屋主講一聲。'; }
+    else if (isFinite(a) && a > 0) {
+      var interest = a * 10000 * 0.0002 * days;
+      html += '<br>照範本每日萬分之二試算：' + fmt(a) + ' 萬 × 萬分之二 × ' + days + ' 天，約 <span class="big">' + fmt(interest) + '</span> 元';
+    } else { html += '<br>填上交屋要付的金額，就能算出照範本大概要付多少。'; }
+    out.innerHTML = html;
+  }
+  [dH, dP, am].forEach(function(el){ el.addEventListener('input', run); el.addEventListener('change', run); });
+})();
+</script>
+</body>
+</html>
