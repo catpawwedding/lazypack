@@ -598,6 +598,49 @@ html.bigtext .fontbtn{background:var(--sea);color:#fff;border-color:var(--sea)}
         <div class="note">國際線，起飛前 3 小時到機場最保險</div>
       </div>
     </div>
+    <!--my-seats-->
+    <div id="mySeats" class="card myseats" hidden></div>
+    <style>
+    .myseats{border-top:5px solid var(--pine);background:#F4FAF6}
+    .myseats h3{margin:0 0 4px;font-size:20px}
+    .myseats .ms-sub{font-size:15px;color:var(--sub);margin-bottom:8px}
+    .myseats .ms-pax{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+    .myseats .ms-pax div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:15px;line-height:1.4}
+    .myseats .ms-pax b{font-size:18px}
+    .myseats .ms-leg{border-top:1px solid var(--line);padding:10px 0 8px}
+    .myseats .ms-top{display:flex;justify-content:space-between;font-size:16px;font-weight:700}
+    .myseats .ms-top span{color:var(--sub);font-weight:600}
+    .myseats .ms-seat{display:flex;gap:18px;margin-top:4px;font-size:17px}
+    .myseats .ms-seat b{font-size:26px;margin-left:4px}
+    .myseats .ms-note{font-size:15px;color:var(--sub)}
+    .myseats .ms-foot{font-size:15px;color:var(--sub);border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+    .myseats button{font:inherit;font-size:14px;color:var(--sub);background:none;border:0;text-decoration:underline;padding:6px 0 0;cursor:pointer}
+    </style>
+    <script>
+    (function(){
+      var B='Ciit3JWtsUDTCq538LvQ3Q==.+EZKRrIu3YMcHNjG.SWTvxU5G7TJz7L7nOXxx988XooirCC3zRWQlwiVGoMx9LidBZjJtIz74kfkIjBzoPbihZnhYOKk6RkFOM1fh/Y77dgBsVGoUw5vr7Ox+AErhWQBUH6o0MKWloeFg3kdrv5wDzYjUY9feM8QW7iiIZbwTAEIkPYEncc3uJ8v/GN+oA7wf1wNRYJDE1K00kJaetYrM8JLX59WGWJLRFgJafqRnRvhi5Q00P/nv/waEjNejhLWS4W+yqat7ecspT9AQyZL24Ppb5mv+pMThwgaCNncHOqf5J3jxkjhRcFK0oh42tLBa6eva8fwlBlGMTRhuv9Qbc7NaD/LROgC3kveOM+YnKHGOPPgKqji0ZyPLCoY/Ypv2QHPXsXDFd8l9GgsYvzN4Ml3bFhgKVq3B3rMVFjMH7xczbMS98PEETcG7SkRQdCR0aGbZ3cCBr9L/ElLjoKrcuBitApDREiwjmDvZ1nN0c+mkSefk+RMTIQHgqJk18B8WVi7TU/ecqf5F0omAUc1TatZi3f4des8je8/EQ98s/ZNbb6EDfh2cgmE4Ksi0um/UAcUKOc1LB0T3Dd3VeB2R/fOBa761dP8BwshyAlfFE/KSdqkVbuNBzhQT16oTqyfgmfp5BeLPK4mZmMx3jKYsDMoKDr9rkBW9vloQDrm2Kj7xxM4n5DopwNVSU3OmgWMQkwtDwzx7lmO1TsfyyiZJ9TwSemxc6w1j5LANVf5e8kZhJyFuRB+pFuy2d5LINZmjj35nLU70WIHP+GR8Fvmq79ypJSyuBbGqPyN8T6dMr0ZWdHXoq13FH3NCIWK0KAtA56wu4UJQ2GqNmkQazJH7RFCZXKrGtEgFglBZS7Wgzu9wJyo+mk2BYekWHfr09+j2GLvtOfjSd39ki18HCjZIlrc0pu78gh2jYMQXDLS1h8IfDvpY3DIGcKQOXRtUKp0Bq7HoXKHLCnMdgwNViggc9y/HO1FknIck3vyJfxZvZIkq8nSm63YDVhru7DSJIhE7svN/TrZ3Z318Pr3iYCRhQiVgof+gg68hF105lCxjXA==',K='hb_my_seats_key',k=null;
+      var m=location.hash.match(/[#&]me=([A-Za-z0-9]{16,})/);
+      if(m){try{localStorage.setItem(K,m[1])}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#basic');}
+      try{k=localStorage.getItem(K)}catch(e){}
+      if(!k||!window.crypto||!crypto.subtle)return;
+      function u(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+      function h(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+      var p=B.split('.'),e=new TextEncoder();
+      crypto.subtle.importKey('raw',e.encode(k),'PBKDF2',false,['deriveKey']).then(function(bk){
+        return crypto.subtle.deriveKey({name:'PBKDF2',salt:u(p[0]),iterations:150000,hash:'SHA-256'},bk,{name:'AES-GCM',length:256},false,['decrypt']);
+      }).then(function(ak){return crypto.subtle.decrypt({name:'AES-GCM',iv:u(p[1])},ak,u(p[2]))}).then(function(buf){
+        var d=JSON.parse(new TextDecoder().decode(buf)),x='<h3>🔒 我們的座位</h3><div class="ms-sub">只有這支手機看得到，別人打開這頁不會出現</div><div class="ms-pax">';
+        d.pax.forEach(function(q){x+='<div><b>'+h(q.n)+'</b><br>'+h(q.en)+'<br>票號 '+h(q.tk)+'</div>'});
+        x+='</div>';
+        d.legs.forEach(function(l){x+='<div class="ms-leg"><div class="ms-top">'+h(l.lab)+'<span>'+h(l.no)+'・'+h(l.ac)+'</span></div><div class="ms-seat"><span>舶瑋<b>'+h(l.s[0])+'</b></span><span>憶慧<b>'+h(l.s[1])+'</b></span></div><div class="ms-note">'+h(l.note)+'</div></div>'});
+        x+='<div class="ms-foot">'+h(d.foot)+'<br><button type="button" id="msHide">在這支手機隱藏</button></div>';
+        var el=document.getElementById('mySeats');el.innerHTML=x;el.hidden=false;
+        document.getElementById('msHide').onclick=function(){try{localStorage.removeItem(K)}catch(e){}el.hidden=true};
+        if(m)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},300);
+      }).catch(function(){});
+    })();
+    </script>
+    <!--/my-seats-->
   </section>
 
   <section id="hotels-sec" class="nofold">
