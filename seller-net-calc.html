@@ -2,6 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="UTF-8" />
+<script src="https://hub.cathome.tw/sso.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>萬能房產計算機｜房地合一稅・房貸・買賣雜費・坪數車位一次算｜中壢專業房仲喵爸</title>
 <meta name="keywords" content="房產計算機,房地合一稅試算,房貸試算,購屋能力試算,買賣雜費,坪數換算,車位拆算,賣方實拿,豪宅稅,中壢專業房仲喵爸,喵爸,黃舶瑋,中壢房仲,桃園房仲" />
@@ -3210,5 +3211,223 @@ function printForClient() {
   <p style="margin:14px 0 0;padding-top:12px;border-top:1px solid #e2d9cb;font-size:12.5px;color:#8b8175">中壢專業房仲喵爸（黃舶瑋）｜不動產經紀人員｜桃園市中壢區龍慈路75號</p>
 </div>
 <!-- CTA:v1 END -->
+<!-- ===== 💾 我的案子（只有喵爸登入後看得到；客人打開什麼都不會出現） ===== -->
+<style>
+#mineBar{margin:0 0 18px;padding:14px 16px;border:1.5px dashed var(--gold,#b8963e);border-radius:12px;background:#fffdf5}
+#mineBar .mb-title{font-size:13px;font-weight:700;color:var(--ink,#222);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#mineBar .mb-title b{white-space:nowrap}
+#mineBar .mb-title small{font-weight:400;color:var(--ink-soft,#777)}
+#mineBar .mb-row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:center}
+#mineBar .mb-row2{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:8px}
+#mineBar input,#mineBar select{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1px solid #ddd;border-radius:8px;background:#fff;min-width:0}
+#mineBar button{font-size:15px;padding:10px 14px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer;white-space:nowrap}
+#mineBar button.pri{background:var(--gold,#b8963e);color:#fff;border-color:transparent;font-weight:700}
+#mineBar button:disabled{opacity:.5;cursor:default}
+#mineBar .mb-msg{font-size:13px;margin-top:8px;color:var(--ink-soft,#777);min-height:1em}
+#mineBar .mb-msg.err{color:#c0392b}
+#mineToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .2s;z-index:9999;pointer-events:none;display:flex;gap:10px;align-items:center}
+#mineToast.on{opacity:1}
+#mineToast button{background:#fff;color:#222;border:0;border-radius:999px;padding:3px 12px;font-weight:700;cursor:pointer}
+@media (max-width:640px){#mineBar .mb-row{grid-template-columns:1fr}#mineBar .mb-row2{grid-template-columns:1fr auto auto}}
+@media print{#mineBar,#mineToast{display:none!important}}
+</style>
+<script>
+(function () {
+  var HOST_OK = /^(math\.cathome\.tw|localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (!HOST_OK) return;
+  var SB_URL = 'https://pkkywkugrjqacuapcdyw.supabase.co';
+  var SB_KEY = 'sb_publishable_sQCYgXGyKsijPERjkdCoMw_gevrBaDR'; // 公開金鑰，權限靠資料庫 RLS（只有開通 mathsave 的本人讀得到自己的案子）
+  var SLUG = 'mathsave';
+  var params = new URLSearchParams(location.search);
+  var wantMine = params.get('mine') === '1';
+  var hasToken = false;
+  try { hasToken = !!localStorage.getItem('sb-pkkywkugrjqacuapcdyw-auth-token') || /(^|;\s*)mdsso\./.test(document.cookie); } catch (e) {}
+  if (!wantMine && !hasToken) return; // 客人：什麼都不載、什麼都不出現
+
+  var FIELDS = ['totalArea','parkArea','parkPrice','buyPrice','buyCost','prevY','prevM','prevD','currY','currM','currD','landTax','loan','svcManual','moveManual','sellTotal','sellUnit','targetNet'];
+  var sb = null, cases = [], currentId = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var md = function (iso) { var d = new Date(iso); return d.toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric' }); };
+
+  function loadScript(src) { return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); }
+
+  var toastT;
+  function toast(m, undo) {
+    var t = $('mineToast');
+    if (!t) { t = document.createElement('div'); t.id = 'mineToast'; document.body.appendChild(t); }
+    t.innerHTML = esc(m) + (undo ? '<button type="button">復原</button>' : '');
+    if (undo) t.querySelector('button').onclick = function () { t.classList.remove('on'); undo(); };
+    t.style.pointerEvents = undo ? 'auto' : 'none';
+    t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, undo ? 6000 : 2200);
+  }
+
+  function mountBar(html) {
+    var bar = $('mineBar');
+    if (!bar) {
+      var pane = document.querySelector('.tab-pane[data-pane="seller"] .card');
+      var head = pane && pane.querySelector('.section-header-row');
+      if (!head) return null;
+      bar = document.createElement('div'); bar.id = 'mineBar';
+      head.insertAdjacentElement('afterend', bar);
+    }
+    bar.innerHTML = html;
+    return bar;
+  }
+
+  function msg(t, isErr) { var m = $('mbMsg'); if (m) { m.textContent = t || ''; m.classList.toggle('err', !!isErr); } }
+
+  // ---- 把畫面上的數字收起來 / 填回去 ----
+  function snapshot() {
+    var d = { v: 1, f: {} };
+    FIELDS.forEach(function (id) { var el = $(id); if (el && el.value !== '') d.f[id] = el.value; });
+    d.svcMode = typeof svcMode !== 'undefined' ? svcMode : 'p4';
+    d.moveMode = typeof moveMode !== 'undefined' ? moveMode : 'same';
+    d.selfUse = typeof selfUse !== 'undefined' ? !!selfUse : false;
+    d.lastEdited = typeof lastEditedPrice !== 'undefined' ? lastEditedPrice : null;
+    return d;
+  }
+  function setVal(id, val) { var el = $(id); if (el) el.value = val == null ? '' : val; }
+  function restore(d) {
+    var f = (d && d.f) || {};
+    ['totalArea','parkArea','parkPrice','buyPrice','buyCost','landTax','loan','svcManual','moveManual','sellTotal','sellUnit','targetNet'].forEach(function (id) { setVal(id, f[id]); });
+    document.querySelectorAll('.tab-pane[data-pane="seller"] input.linked').forEach(function (el) { el.classList.remove('linked'); });
+    ['prev', 'curr'].forEach(function (p) {
+      setVal(p + 'Y', f[p + 'Y']); setVal(p + 'M', f[p + 'M']);
+      if (f[p + 'Y'] && f[p + 'M']) onDateChange(p);
+      setVal(p + 'D', f[p + 'D']);
+    });
+    if (!f.currY && typeof setCurrDateToday === 'function') setCurrDateToday();
+    if (!!selfUse !== !!d.selfUse) toggleSelfUse();
+    setSvcMode(d.svcMode === 'manual' ? 'manual' : 'p4');
+    setMoveMode(['same', 'manual', 'cap3'].indexOf(d.moveMode) >= 0 ? d.moveMode : 'same');
+    lastEditedPrice = d.lastEdited || null;
+    if (lastEditedPrice === 'unit' && f.sellUnit) $('sellTotal').classList.add('linked');
+    else if (f.sellTotal && f.sellUnit) $('sellUnit').classList.add('linked');
+    recalc();
+    if (f.targetNet && typeof reverseCalc === 'function') reverseCalc();
+    else if ($('reverseOut')) $('reverseOut').style.display = 'none';
+  }
+
+  // ---- 畫面 ----
+  function renderLogin(note) {
+    var bar = mountBar(
+      '<div class="mb-title"><b>💾 我的案子</b> <small>🔒 只有你登入後看得到</small></div>' +
+      (note ? '<div class="mb-msg err">' + esc(note) + '</div>' : '') +
+      '<div data-line-login data-redirect="/?mine=1" data-note="off"></div>');
+    if (!bar) return;
+    if (!document.querySelector('meta[name="line-login"]')) { var m = document.createElement('meta'); m.name = 'line-login'; m.content = 'on'; document.head.appendChild(m); }
+    if (!document.querySelector('script[src*="line-login.js"]')) loadScript('https://hub.cathome.tw/line-login.js');
+  }
+
+  function renderBar() {
+    var opts = '<option value="">📂 讀取已存的案子（' + cases.length + ' 筆）</option>' + cases.map(function (c) {
+      return '<option value="' + c.id + '"' + (c.id === currentId ? ' selected' : '') + '>' + esc(c.title) + (c.address ? '｜' + esc(c.address) : '') + '｜' + md(c.updated_at) + '</option>';
+    }).join('');
+    var cur = cases.find(function (c) { return c.id === currentId; });
+    mountBar(
+      '<div class="mb-title"><b>💾 我的案子</b> <small>🔒 只有你看得到</small></div>' +
+      '<div class="mb-row">' +
+        '<input id="mbTitle" maxlength="80" placeholder="誰的案子（例：王先生 龍岡）" value="' + esc(cur ? cur.title : '') + '">' +
+        '<input id="mbAddr" maxlength="120" placeholder="地址（選填）" value="' + esc(cur ? cur.address || '' : '') + '">' +
+        '<button type="button" class="pri" id="mbSave">' + (cur ? '💾 更新' : '💾 儲存') + '</button>' +
+      '</div>' +
+      '<div class="mb-row2">' +
+        '<select id="mbList">' + opts + '</select>' +
+        '<button type="button" id="mbNew" title="清空畫面，開一個新案子">＋ 新案</button>' +
+        '<button type="button" id="mbDel" title="刪除目前讀取的案子"' + (cur ? '' : ' disabled') + '>🗑</button>' +
+      '</div>' +
+      '<div class="mb-msg" id="mbMsg">' + (cur ? '目前是「' + esc(cur.title) + '」，改完按「更新」就會存回去。' : '數字填好 → 打案名 → 按儲存。') + '</div>');
+    $('mbSave').onclick = save;
+    $('mbList').onchange = function () { pick(this.value); };
+    $('mbNew').onclick = newCase;
+    $('mbDel').onclick = del;
+  }
+
+  async function refreshList() {
+    var r = await sb.from('calc_cases').select('id,title,address,data,updated_at').eq('pane', 'seller').order('updated_at', { ascending: false }).limit(500);
+    if (r.error) throw r.error;
+    cases = r.data || [];
+  }
+
+  async function save() {
+    var title = $('mbTitle').value.trim(), address = $('mbAddr').value.trim();
+    if (!title) { msg('先打「誰的案子」再存。', true); $('mbTitle').focus(); return; }
+    var btn = $('mbSave'); btn.disabled = true;
+    try {
+      var row = { title: title, address: address || null, pane: 'seller', data: snapshot() };
+      var r = currentId
+        ? await sb.from('calc_cases').update(row).eq('id', currentId).select('id,title,address,data,updated_at').single()
+        : await sb.from('calc_cases').insert(row).select('id,title,address,data,updated_at').single();
+      if (r.error) throw r.error;
+      // 讀回比對：案名、地址要一字不差
+      if (r.data.title !== title || (r.data.address || '') !== address) throw new Error('存進去的字跟畫面不一樣，請再按一次');
+      currentId = r.data.id;
+      await refreshList(); renderBar();
+      toast('已存好：「' + title + '」');
+    } catch (e) { btn.disabled = false; fail(e, '存檔失敗'); }
+  }
+
+  function pick(id) {
+    var c = cases.find(function (x) { return x.id === id; });
+    if (!c) return;
+    currentId = c.id; restore(c.data); renderBar();
+    toast('已讀取：「' + c.title + '」');
+  }
+
+  function newCase() {
+    if (!confirm('清空畫面、開一個新案子？（已存的案子不會被刪）')) return;
+    var oc = window.confirm; window.confirm = function () { return true; };
+    try { resetAll(); } finally { window.confirm = oc; }
+    currentId = null; renderBar();
+  }
+
+  async function del() {
+    var c = cases.find(function (x) { return x.id === currentId; });
+    if (!c) return;
+    if (!confirm('刪除「' + c.title + '」？（5 秒內可以按復原）')) return;
+    try {
+      var r = await sb.from('calc_cases').delete().eq('id', c.id);
+      if (r.error) throw r.error;
+      currentId = null; await refreshList(); renderBar();
+      toast('已刪除「' + c.title + '」', async function () {
+        var back = await sb.from('calc_cases').insert({ id: c.id, title: c.title, address: c.address, pane: 'seller', data: c.data }).select('id').single();
+        if (back.error) { toast('復原失敗：' + back.error.message); return; }
+        currentId = c.id; await refreshList(); renderBar(); toast('已復原「' + c.title + '」');
+      });
+    } catch (e) { fail(e, '刪除失敗'); }
+  }
+
+  async function fail(e, what) {
+    var m = (e && e.message) || String(e);
+    if (/JWT|invalid claim|session|expired/i.test(m)) {
+      try { await sb.auth.signOut({ scope: 'local' }); } catch (e2) {}
+      renderLogin('登入過期了，請重新登入。'); return;
+    }
+    msg(what + '：' + m, true);
+  }
+
+  async function boot() {
+    try {
+      if (!window.supabase) await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js');
+      sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+      var s = (await sb.auth.getSession()).data.session;
+      if (!s) { if (wantMine) renderLogin(); return; }
+      var ok = await sb.rpc('has_system_access', { p_email: s.user.email, p_system: SLUG });
+      if (ok.error) throw ok.error;
+      if (!ok.data) { if (wantMine) renderLogin('這個帳號沒有開通「我的案子」。'); return; }
+      await refreshList(); renderBar();
+      var want = params.get('case');
+      if (want) pick(want);
+    } catch (e) {
+      if (wantMine) { mountBar('<div class="mb-title">💾 我的案子</div><div class="mb-msg err" id="mbMsg"></div>'); fail(e, '讀取失敗'); }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  window.__mineCases = { snapshot: snapshot, restore: restore }; // 測試用
+})();
+</script>
+<!-- ===== /我的案子 ===== -->
+
 </body>
 </html>
