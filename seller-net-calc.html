@@ -1227,6 +1227,7 @@
 
 <!-- ========== TAB: 舊制繼承屋所得 ========== -->
 <div class="tab-pane" data-pane="oldinherit">
+<style>[data-pane="oldinherit"] .detail-row .num{white-space:nowrap;padding-left:10px}</style>
 <div class="card">
   <div class="section-header-row">
     <div>
@@ -1283,6 +1284,25 @@
       <label id="oi_priceLabel">房地總價 <span class="hint">萬</span></label>
       <input type="number" id="oi_price" step="0.01" placeholder="例如: 1000" oninput="calcOldInherit()" />
     </div>
+    <div class="field" id="oiTotalWrap" style="display:none; margin-top:12px;">
+      <label>房地總價（含車位） <span class="hint">萬 · 算實拿、單價用</span></label>
+      <input type="number" id="oi_total" step="0.01" placeholder="例如: 1000" oninput="calcOldInherit()" />
+    </div>
+    <div class="grid-3" style="margin-top:12px;">
+      <div class="field">
+        <label>總坪數 <span class="hint">坪 · 含車位</span></label>
+        <input type="number" id="oi_ping" step="0.01" placeholder="例如: 35" oninput="calcOldInherit()" />
+      </div>
+      <div class="field">
+        <label>車位坪數 <span class="hint">坪 · 沒車位空著</span></label>
+        <input type="number" id="oi_parkArea" step="0.01" placeholder="例如: 8.5" oninput="calcOldInherit()" />
+      </div>
+      <div class="field">
+        <label>車位價格 <span class="hint">萬</span></label>
+        <input type="number" id="oi_parkPrice" step="0.01" placeholder="例如: 150" oninput="calcOldInherit()" />
+      </div>
+    </div>
+    <div id="oi_unitInfo" style="margin-top:10px; font-size:13px; padding:10px 14px; background:white; border-radius:8px; color:var(--ink-soft);">填總坪數 → 自動算房屋單價（已扣車位）</div>
 
     <div id="oiValWrap" style="margin-top:12px;">
       <div class="field">
@@ -1408,6 +1428,51 @@
     <p style="font-size:11.5px; color:#888; margin:8px 0 0;">採標準扣除額、薪資之外沒有其他所得；已婚會比較「全部合併」和「配偶分開計稅」取較省的。實際以國稅局核定為準。</p>
   </div>
 
+  <!-- 實拿 -->
+  <div class="section" style="margin-top:18px;">
+    <h3 class="section-title">屋主實拿 <span class="tag">扣稅、費用、貸款</span></h3>
+    <div class="grid-2">
+      <div class="field">
+        <label>土地增值稅 <span class="hint">萬 · 依稅單</span></label>
+        <input type="number" id="oi_landTax" step="0.01" placeholder="例如: 12" oninput="calcOldInherit()" />
+      </div>
+      <div class="field">
+        <label>剩餘貸款餘額 <span class="hint">萬 · 要還銀行的</span></label>
+        <input type="number" id="oi_loan" step="0.01" placeholder="例如: 0" oninput="calcOldInherit()" />
+      </div>
+    </div>
+    <div class="result-grid" style="margin-top:14px;">
+      <div class="result-box">
+        <div class="label">房屋單價（已扣車位）</div>
+        <div class="value"><span id="oi_n_unit">—</span><span class="unit">萬/坪</span></div>
+      </div>
+      <div class="result-box big">
+        <div class="label">屋主實拿</div>
+        <div class="value"><span id="oi_n_net">—</span><span class="unit">萬</span></div>
+      </div>
+    </div>
+    <div class="detail" style="margin-top:12px;">
+      <div class="detail-title">屋主實拿明細</div>
+      <div class="detail-row"><span class="name">房地總價</span><span class="num"><span id="oi_n_total">—</span> 萬</span></div>
+      <div class="detail-row"><span class="name" id="oi_n_fee_label">出售費用（服務費、代書費等）</span><span class="num">−<span id="oi_n_fee">—</span> 萬</span></div>
+      <div class="detail-row"><span class="name">土地增值稅</span><span class="num">−<span id="oi_n_landTax">—</span> 萬</span></div>
+      <div class="detail-row"><span class="name">賣這間要多繳的綜所稅（估）</span><span class="num">−<span id="oi_n_tax">—</span> 萬</span></div>
+      <div class="detail-row"><span class="name">剩餘貸款（還銀行）</span><span class="num">−<span id="oi_n_loan">—</span> 萬</span></div>
+      <div class="detail-row sum"><span class="name">屋主實拿</span><span class="num"><span id="oi_n_net2">—</span> 萬</span></div>
+    </div>
+  </div>
+  <div class="reverse-card">
+    <div class="title">🔄 反推實拿：屋主說「我要拿 ___ 萬」</div>
+    <div class="sub">輸入屋主想實拿的金額，反推應開的總價和房屋單價（日期、成本、房地比要先填好）</div>
+    <div class="input-row">
+      <input type="number" id="oi_targetNet" step="0.01" placeholder="例如：屋主想拿 900 萬" oninput="reverseOldInherit()" />
+    </div>
+    <div class="reverse-out" id="oi_reverseOut" style="display:none;">
+      <div class="row"><span>應開總價</span><span class="num"><span id="oi_rv_total">—</span> 萬</span></div>
+      <div class="row"><span>換算房屋單價（已扣車位）</span><span class="num"><span id="oi_rv_unit">—</span> 萬/坪</span></div>
+      <div class="row" style="font-size:11.5px; color:#888; margin-top:6px;"><span id="oi_rv_note">　</span><span></span></div>
+    </div>
+  </div>
   <div id="oi_warn" style="display:none; margin-top:14px; font-size:13px; padding:12px 14px; background:#fff1f0; border:1px solid #f3c2bd; border-radius:8px; color:#a8322a;"></div>
 
   <div style="margin-top:14px; font-size:12.5px; line-height:1.75; padding:12px 14px; background:var(--gold-bg); border-radius:8px; color:var(--ink-soft);">
@@ -1442,10 +1507,19 @@
         <input type="number" id="oc_price" step="0.01" placeholder="例如: 10532" oninput="calcOldReal()" />
       </div>
       <div class="field">
-        <label>權狀坪數 <span class="hint">坪 · 可不填，判斷每坪 50 萬用</span></label>
+        <label>總坪數 <span class="hint">坪 · 含車位，判斷每坪 50 萬也用這個</span></label>
         <input type="number" id="oc_ping" step="0.01" placeholder="例如: 60" oninput="calcOldReal()" />
       </div>
+      <div class="field">
+        <label>車位坪數 <span class="hint">坪 · 沒車位空著</span></label>
+        <input type="number" id="oc_parkArea" step="0.01" placeholder="例如: 8.5" oninput="calcOldReal()" />
+      </div>
+      <div class="field">
+        <label>車位價格 <span class="hint">萬</span></label>
+        <input type="number" id="oc_parkPrice" step="0.01" placeholder="例如: 250" oninput="calcOldReal()" />
+      </div>
     </div>
+    <div id="oc_unitInfo" style="margin-top:10px; font-size:13px; padding:10px 14px; background:white; border-radius:8px; color:var(--ink-soft);">填總坪數 → 自動算房屋單價（已扣車位）</div>
     <div id="oc_thInfo" style="margin-top:10px; font-size:13px; padding:10px 14px; background:var(--gold-bg); border-radius:8px; color:var(--ink-soft);">豪宅門檻（桃園市）：成交總價 3,000 萬以上，或每坪單價 50 萬以上</div>
   </div>
 
@@ -1521,10 +1595,14 @@
 
   <!-- 土增稅 -->
   <div class="section">
-    <h3 class="section-title">土地增值稅 <span class="tag gray">依稅單填入</span></h3>
+    <h3 class="section-title">土地增值稅＋貸款 <span class="tag gray">依稅單／銀行</span></h3>
     <div class="field">
         <label>土地增值稅 <span class="hint">萬 · 依稅單</span></label>
         <input type="number" id="oc_landTax" step="0.01" placeholder="例如: 50" oninput="calcOldReal()" />
+      </div>
+    <div class="field" style="margin-top:12px;">
+        <label>剩餘貸款餘額 <span class="hint">萬 · 要還銀行的，只扣實拿</span></label>
+        <input type="number" id="oc_loan" step="0.01" placeholder="例如: 840" oninput="calcOldReal()" />
       </div>
     <p style="font-size:12px; color:var(--ink-soft); margin:12px 0 0;">代書費（潤筆）、實價登錄、履保費、塗銷費會自動帶入。核實課稅會把服務費＋這些雜費算進「費用」扣所得；豪宅標準不扣費用。土增稅兩種都只扣實拿。</p>
   </div>
@@ -1616,7 +1694,7 @@
         <div class="value"><span id="oc_r_eff">—</span><span class="unit">%</span></div>
       </div>
       <div class="result-box big">
-        <div class="label">屋主實拿（扣綜所稅 + 服務費 + 土增稅 + 雜費）</div>
+        <div class="label">屋主實拿（扣綜所稅 + 服務費 + 土增稅 + 雜費 + 貸款）</div>
         <div class="value"><span id="oc_r_net">—</span><span class="unit">萬</span></div>
       </div>
     </div>
@@ -1636,6 +1714,7 @@
       <div class="detail-row"><span class="name">實價登錄費</span><span class="num">−<span id="oc_d_reg">—</span> 萬</span></div>
       <div class="detail-row"><span class="name">履保費（成交價 × 萬分之三）</span><span class="num">−<span id="oc_d_esc">—</span> 萬</span></div>
       <div class="detail-row"><span class="name">塗銷費 + 稅籍資料</span><span class="num">−<span id="oc_d_clr">—</span> 萬</span></div>
+      <div class="detail-row"><span class="name">剩餘貸款（還銀行）</span><span class="num">−<span id="oc_d_loan">—</span> 萬</span></div>
       <div class="detail-row sum"><span class="name">合計扣除</span><span class="num"><span id="oc_d_sum">—</span> 萬</span></div>
       <div class="detail-row sum"><span class="name">屋主實拿</span><span class="num"><span id="oc_d_net">—</span> 萬</span></div>
     </div>
@@ -1656,6 +1735,7 @@
     </div>
     <div class="reverse-out" id="oc_reverseOut" style="display:none;">
       <div class="row"><span>應開成交價</span><span class="num"><span id="oc_rv_total">—</span> 萬</span></div>
+      <div class="row"><span>換算房屋單價（已扣車位）</span><span class="num"><span id="oc_rv_unit">—</span> 萬/坪</span></div>
       <div class="row" style="font-size:11.5px; color:#888; margin-top:6px;"><span id="oc_rv_note">　</span><span></span></div>
     </div>
   </div>
@@ -2597,6 +2677,7 @@ function setOiMode(mode) {
   document.getElementById('oiValWrap').style.display = mode === 'val' ? 'block' : 'none';
   document.getElementById('oiRatioWrap').style.display = mode === 'ratio' ? 'block' : 'none';
   document.getElementById('oi_ratioInfo').style.display = mode === 'split' ? 'none' : 'block';
+  document.getElementById('oiTotalWrap').style.display = mode === 'split' ? 'block' : 'none';
   document.getElementById('oi_priceLabel').innerHTML = mode === 'split'
     ? '合約寫的房屋價款 <span class="hint">萬</span>'
     : '房地總價 <span class="hint">萬</span>';
@@ -2688,6 +2769,20 @@ function calcOldInherit() {
   }
   oiTaxBlock(gain, sY, warn);
 
+  // 實拿／反推用的狀態：房屋占總價比例 r、費用占總價比例
+  const T0 = oiMode === 'split' ? v('oi_total') : price;
+  let r = null;
+  if (oiMode === 'split') r = (price > 0 && T0 > 0) ? price / T0 : null;
+  else r = rr.ok ? rr.ratio : null;
+  if (oiMode === 'split' && r !== null && r > 1) { warn.push('合約房屋價款比房地總價還大，請檢查。'); r = null; }
+  let feeTot = oiMode === 'split' ? (r ? fee / r : 0) : fee;
+  const feeGuess = !(fee > 0);
+  const feeRate = feeGuess ? 0.04 : (T0 > 0 ? feeTot / T0 : 0.04);
+  oiNow = (cost !== null && r !== null && r > 0) ? { r, cost, feeRate, feeGuess } : null;
+  if (oiNow && feeGuess) warn.push('沒填出售費用：屋主實拿先用總價 4% 估服務費，所得那段沒扣費用。');
+  oiRenderNet(warn);
+  if (document.getElementById('oi_targetNet').value !== '') reverseOldInherit();
+
   const w = document.getElementById('oi_warn');
   w.style.display = warn.length ? 'block' : 'none';
   w.innerHTML = warn.map(t => '⚠️ ' + t).join('<br>');
@@ -2752,7 +2847,7 @@ function oiTaxBlock(gain, sellY, warn) {
   if (gain === null) {
     ['oi_t_base', 'oi_t_with', 'oi_t_extra'].forEach(id => set(id, '—'));
     rows.innerHTML = '<div class="detail-row"><span class="name">上面算出所得後就會出來</span><span class="num">—</span></div>';
-    return;
+    return null;
   }
   const g = Math.max(0, gain) * 10000;
   const base = oiIncomeTax(salS, salP, 0, oiMar, kids, kids6, elders);
@@ -2772,11 +2867,78 @@ function oiTaxBlock(gain, sellY, warn) {
     row('這筆所得實際被課的比例', g > 0 ? fmt(extra / g * 100, 1) + '%' : '—') +
     row('基本生活費', '每人 ' + fmt0(OI_TAX.basic) + ' 元（' + OI_TAX.basicNote + '）');
   if (gain <= 0) warn.push('算出來沒有所得（虧損），這筆不用多繳稅。');
+  return extra / 10000;
+}
+
+// 家庭狀況 → 某筆所得（萬）要多繳多少綜所稅（萬）
+function oiExtraTax(gainWan) {
+  const int = id => Math.max(0, Math.floor(v(id)));
+  const salS = v('oi_salSelf') * 10000, salP = oiMar ? v('oi_salSpouse') * 10000 : 0;
+  const kids = int('oi_kids'), kids6 = Math.min(int('oi_kids6'), int('oi_kids')), elders = int('oi_elders');
+  const base = oiIncomeTax(salS, salP, 0, oiMar, kids, kids6, elders);
+  const withG = oiIncomeTax(salS, salP, Math.max(0, gainWan) * 10000, oiMar, kids, kids6, elders);
+  return (withG.tax - base.tax) / 10000;
+}
+
+// 實拿用的狀態（calcOldInherit 每次算完更新）
+let oiNow = null;
+function oiNetParts(T) {
+  const s = oiNow;
+  const houseP = T * s.r;
+  const fee = T * s.feeRate;
+  const gain = houseP - s.cost - (s.feeGuess ? 0 : fee * s.r);
+  const tax = oiExtraTax(gain);
+  const landTax = v('oi_landTax'), loan = v('oi_loan');
+  return { T, fee, gain, tax, landTax, loan, net: T - fee - landTax - tax - loan };
+}
+function oiRenderNet(warn) {
+  const set = (id, t) => { document.getElementById(id).textContent = t; };
+  const ids = ['oi_n_total', 'oi_n_fee', 'oi_n_landTax', 'oi_n_tax', 'oi_n_loan', 'oi_n_net', 'oi_n_net2'];
+  const T = oiMode === 'split' ? v('oi_total') : v('oi_price');
+  const ping = v('oi_ping'), pa = v('oi_parkArea'), pp = v('oi_parkPrice');
+  document.getElementById('oi_unitInfo').innerHTML = oiMode === 'split' && !(T > 0)
+    ? '合約分開寫：上面再填「房地總價（含車位）」才算得出單價'
+    : unitInfoHtml(T, ping, pa, pp);
+  const u = houseUnit(T, ping, pa, pp);
+  set('oi_n_unit', u === null ? '—' : fmt(u));
+  document.getElementById('oi_n_fee_label').textContent = oiMode === 'split'
+    ? '出售費用（房屋分到的費用 ÷ 房屋占比，換回全部）' : '出售費用（服務費、代書費等）';
+  if (!oiNow || !(T > 0)) {
+    ids.forEach(id => set(id, '—'));
+    if (oiMode === 'split' && v('oi_price') > 0 && !(T > 0)) warn.push('合約分開寫：要再填「房地總價（含車位）」才算得出屋主實拿。');
+    return;
+  }
+  const p = oiNetParts(T);
+  set('oi_n_total', fmt(T)); set('oi_n_fee', fmt(p.fee)); set('oi_n_landTax', fmt(p.landTax));
+  set('oi_n_tax', fmt(p.tax)); set('oi_n_loan', fmt(p.loan)); set('oi_n_net', fmt(p.net)); set('oi_n_net2', fmt(p.net));
+}
+
+function reverseOldInherit() {
+  const out = document.getElementById('oi_reverseOut');
+  const target = v('oi_targetNet');
+  const set = (id, t) => { document.getElementById(id).textContent = t; };
+  if (target <= 0) { out.style.display = 'none'; return; }
+  out.style.display = 'block';
+  if (!oiNow) {
+    set('oi_rv_total', '—'); set('oi_rv_unit', '—');
+    set('oi_rv_note', '⚠ 請先填兩個日期、繼承時房屋評定現值、房地比' + (oiMode === 'split' ? '、合約房屋價款與房地總價' : ''));
+    return;
+  }
+  const netAt = T => oiNetParts(T).net;
+  let lo = 0, hi = Math.max(target * 2, 100);
+  while (netAt(hi) < target && hi < 1e7) hi *= 2;
+  if (netAt(hi) < target) { set('oi_rv_total', '無解'); set('oi_rv_unit', '—'); set('oi_rv_note', '參數異常，請檢查輸入'); return; }
+  for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (netAt(mid) >= target) hi = mid; else lo = mid; }
+  const u = houseUnit(hi, v('oi_ping'), v('oi_parkArea'), v('oi_parkPrice'));
+  set('oi_rv_total', fmt(hi));
+  set('oi_rv_unit', u === null ? '填總坪數才算得出' : fmt(u));
+  set('oi_rv_note', '＊房屋占比 ' + fmt(oiNow.r * 100) + '%、出售費用照目前占總價 ' + fmt(oiNow.feeRate * 100) + '%' + (oiNow.feeGuess ? '（沒填費用，先用 4%）' : '') + '、綜所稅依上方家庭狀況估' + (v('oi_loan') > 0 ? '、已含還貸款 ' + fmt(v('oi_loan')) + ' 萬' : ''));
 }
 
 function resetOldInherit() {
   if (!confirm('清空這頁所有輸入？')) return;
-  ['oi_acqHouse', 'oi_price', 'oi_sellHouse', 'oi_landArea', 'oi_landUnit', 'oi_landShare', 'oi_ratioPct', 'oi_fee', 'oi_salSelf', 'oi_salSpouse', 'oi_kids', 'oi_kids6', 'oi_elders'].forEach(id => document.getElementById(id).value = '');
+  ['oi_acqHouse', 'oi_price', 'oi_total', 'oi_ping', 'oi_parkArea', 'oi_parkPrice', 'oi_sellHouse', 'oi_landArea', 'oi_landUnit', 'oi_landShare', 'oi_ratioPct', 'oi_fee', 'oi_salSelf', 'oi_salSpouse', 'oi_kids', 'oi_kids6', 'oi_elders', 'oi_landTax', 'oi_loan', 'oi_targetNet'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('oi_reverseOut').style.display = 'none';
   document.getElementById('oi_acqY').value = '';
   document.getElementById('oi_acqM').value = '';
   document.getElementById('oi_sellY').value = String(OI_CPI.base[0]);
@@ -2927,8 +3089,21 @@ function ocParts(X, ratio, f, m) {
   const tx = f ? txExtra(f, gain) : null;
   const tax = tx ? tx.extra / 10000 : 0;
   const landTax = v('oc_landTax');
-  const sum = tax + svc + landTax + misc;
-  return { m, svc, esc, misc, cost, fee, profit, gain, tx, tax, landTax, sum, net: X - sum };
+  const loan = v('oc_loan');
+  const sum = tax + svc + landTax + misc + loan;
+  return { m, svc, esc, misc, cost, fee, profit, gain, tx, tax, landTax, loan, sum, net: X - sum };
+}
+
+// 房屋單價（萬/坪，已扣車位）；坪數不夠算回 null
+function houseUnit(total, ping, parkArea, parkPrice) {
+  const a = ping - parkArea;
+  if (!(total > 0) || !(ping > 0) || a <= 0) return null;
+  return (total - parkPrice) / a;
+}
+function unitInfoHtml(total, ping, parkArea, parkPrice) {
+  const u = houseUnit(total, ping, parkArea, parkPrice);
+  if (u === null) return ping > 0 && ping - parkArea <= 0 ? '⚠ 車位坪數不能大於或等於總坪數' : '填總坪數 → 自動算房屋單價（已扣車位）';
+  return '房屋單價 =（' + fmt(total) + ' − 車位 ' + fmt(parkPrice) + '）萬 ÷（' + fmt(ping) + ' − 車位 ' + fmt(parkArea) + '）坪 = <b style="color:var(--gold-deep)">' + fmt(u) + '</b> 萬/坪';
 }
 
 // 豪宅門檻
@@ -2954,6 +3129,7 @@ function calcOldReal() {
     ? '服務費 = 手動輸入 <b style="color:var(--gold-deep)">' + fmt(svcNow) + '</b> 萬'
     : (price > 0 ? '服務費 = 成交價 <b>' + fmt(price) + '</b> 萬 × 4% = <b style="color:var(--gold-deep)">' + fmt(svcNow) + '</b> 萬' : '服務費 = 成交價 × 4%');
 
+  document.getElementById('oc_unitInfo').innerHTML = unitInfoHtml(price, v('oc_ping'), v('oc_parkArea'), v('oc_parkPrice'));
   // 門檻說明
   const th = document.getElementById('oc_thInfo');
   const lh = ocLuxHit(price);
@@ -2964,7 +3140,7 @@ function calcOldReal() {
     th.textContent = '豪宅門檻（桃園市）：成交總價 3,000 萬以上，或每坪單價 50 萬以上';
   }
 
-  const ids = ['oc_r_gain', 'oc_r_tax', 'oc_r_eff', 'oc_r_net', 'oc_d_price', 'oc_d_tax', 'oc_d_svc', 'oc_d_landTax', 'oc_d_run', 'oc_d_reg', 'oc_d_esc', 'oc_d_clr', 'oc_d_sum', 'oc_d_net'];
+  const ids = ['oc_r_gain', 'oc_r_tax', 'oc_r_eff', 'oc_r_net', 'oc_d_price', 'oc_d_tax', 'oc_d_svc', 'oc_d_landTax', 'oc_d_run', 'oc_d_reg', 'oc_d_esc', 'oc_d_clr', 'oc_d_loan', 'oc_d_sum', 'oc_d_net'];
   const cardIds = ['real', 'lux'].flatMap(k => ['_gain', '_tax', '_net'].map(s => 'oc_c_' + k + s));
   const rowsEl = document.getElementById('oc_f_rows');
   const row = (name, num, sum) => '<div class="detail-row' + (sum ? ' sum' : '') + '"><span class="name">' + name + '</span><span class="num">' + num + '</span></div>';
@@ -3056,6 +3232,7 @@ function calcOldReal() {
   set('oc_d_reg', fmt(FIXED.reg));
   set('oc_d_esc', fmt(p.esc));
   set('oc_d_clr', fmt(FIXED.clr));
+  set('oc_d_loan', fmt(p.loan));
   set('oc_d_sum', fmt(p.sum));
   set('oc_d_net', fmt(p.net));
   ocShowK = showK;
@@ -3073,6 +3250,7 @@ function reverseOldReal() {
   const m = ocShowK || (v('oc_buy') > 0 ? 'real' : 'lux');
   if (!rr.ok || (m === 'real' && v('oc_buy') <= 0)) {
     document.getElementById('oc_rv_total').textContent = '—';
+    document.getElementById('oc_rv_unit').textContent = '—';
     document.getElementById('oc_rv_note').textContent = '⚠ 請先填房地比（核實課稅還要填取得價）';
     return;
   }
@@ -3082,6 +3260,7 @@ function reverseOldReal() {
   while (netAt(hi) < target && hi < 1e7) hi *= 2;
   if (netAt(hi) < target) {
     document.getElementById('oc_rv_total').textContent = '無解';
+    document.getElementById('oc_rv_unit').textContent = '—';
     document.getElementById('oc_rv_note').textContent = '參數異常，請檢查輸入';
     return;
   }
@@ -3089,13 +3268,16 @@ function reverseOldReal() {
   const svcNote = ocSvc === 'manual' ? '服務費固定 ' + fmt(v('oc_svcManual')) + ' 萬' : '服務費 4%';
   let note = '＊用' + (m === 'real' ? '核實課稅' : '豪宅標準') + '、房地比 ' + fmt(rr.ratio * 100) + '%、' + svcNote + '、綜所稅依上方報稅狀況估';
   if (m === 'lux' && !ocLuxHit(hi).hit) note += '（⚠ 反推的開價未達豪宅門檻）';
+  if (v('oc_loan') > 0) note += '、已含還貸款 ' + fmt(v('oc_loan')) + ' 萬';
+  const ocU = houseUnit(hi, v('oc_ping'), v('oc_parkArea'), v('oc_parkPrice'));
   document.getElementById('oc_rv_total').textContent = fmt(hi);
+  document.getElementById('oc_rv_unit').textContent = ocU === null ? '填總坪數才算得出' : fmt(ocU);
   document.getElementById('oc_rv_note').textContent = note;
 }
 
 function resetOldReal() {
   if (!confirm('清空這頁所有輸入？')) return;
-  ['oc_price', 'oc_ping', 'oc_buy', 'oc_buyFee', 'oc_sellHouse', 'oc_landArea', 'oc_landUnit', 'oc_landShare', 'oc_ratioPct', 'oc_svcManual', 'oc_landTax', 'oc_targetNet'].forEach(id => document.getElementById(id).value = '');
+  ['oc_price', 'oc_ping', 'oc_parkArea', 'oc_parkPrice', 'oc_buy', 'oc_buyFee', 'oc_sellHouse', 'oc_landArea', 'oc_landUnit', 'oc_landShare', 'oc_ratioPct', 'oc_svcManual', 'oc_landTax', 'oc_loan', 'oc_targetNet'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('oc_reverseOut').style.display = 'none';
   txReset('oc');
   ocSvc = 'p4';
@@ -3213,23 +3395,23 @@ function printForClient() {
 <!-- CTA:v1 END -->
 <!-- ===== 💾 我的案子（只有喵爸登入後看得到；客人打開什麼都不會出現） ===== -->
 <style>
-#mineBar{margin:0 0 18px;padding:14px 16px;border:1.5px dashed var(--gold,#b8963e);border-radius:12px;background:#fffdf5}
-#mineBar .mb-title{font-size:13px;font-weight:700;color:var(--ink,#222);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-#mineBar .mb-title b{white-space:nowrap}
-#mineBar .mb-title small{font-weight:400;color:var(--ink-soft,#777)}
-#mineBar .mb-row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:center}
-#mineBar .mb-row2{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:8px}
-#mineBar input,#mineBar select{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1px solid #ddd;border-radius:8px;background:#fff;min-width:0}
-#mineBar button{font-size:15px;padding:10px 14px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer;white-space:nowrap}
-#mineBar button.pri{background:var(--gold,#b8963e);color:#fff;border-color:transparent;font-weight:700}
-#mineBar button:disabled{opacity:.5;cursor:default}
-#mineBar .mb-msg{font-size:13px;margin-top:8px;color:var(--ink-soft,#777);min-height:1em}
-#mineBar .mb-msg.err{color:#c0392b}
+.mine-bar{margin:0 0 18px;padding:14px 16px;border:1.5px dashed var(--gold,#b8963e);border-radius:12px;background:#fffdf5}
+.mine-bar .mb-title{font-size:13px;font-weight:700;color:var(--ink,#222);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mine-bar .mb-title b{white-space:nowrap}
+.mine-bar .mb-title small{font-weight:400;color:var(--ink-soft,#777)}
+.mine-bar .mb-row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:center}
+.mine-bar .mb-row2{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:8px}
+.mine-bar input,.mine-bar select{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1px solid #ddd;border-radius:8px;background:#fff;min-width:0}
+.mine-bar button{font-size:15px;padding:10px 14px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer;white-space:nowrap}
+.mine-bar button.pri{background:var(--gold,#b8963e);color:#fff;border-color:transparent;font-weight:700}
+.mine-bar button:disabled{opacity:.5;cursor:default}
+.mine-bar .mb-msg{font-size:13px;margin-top:8px;color:var(--ink-soft,#777);min-height:1em}
+.mine-bar .mb-msg.err{color:#c0392b}
 #mineToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .2s;z-index:9999;pointer-events:none;display:flex;gap:10px;align-items:center}
 #mineToast.on{opacity:1}
 #mineToast button{background:#fff;color:#222;border:0;border-radius:999px;padding:3px 12px;font-weight:700;cursor:pointer}
-@media (max-width:640px){#mineBar .mb-row{grid-template-columns:1fr}#mineBar .mb-row2{grid-template-columns:1fr auto auto}}
-@media print{#mineBar,#mineToast{display:none!important}}
+@media (max-width:640px){.mine-bar .mb-row{grid-template-columns:1fr}.mine-bar .mb-row2{grid-template-columns:1fr auto auto}}
+@media print{.mine-bar,#mineToast{display:none!important}}
 </style>
 <script>
 (function () {
@@ -3244,12 +3426,74 @@ function printForClient() {
   try { hasToken = !!localStorage.getItem('sb-pkkywkugrjqacuapcdyw-auth-token') || /(^|;\s*)mdsso\./.test(document.cookie); } catch (e) {}
   if (!wantMine && !hasToken) return; // 客人：什麼都不載、什麼都不出現
 
-  var FIELDS = ['totalArea','parkArea','parkPrice','buyPrice','buyCost','prevY','prevM','prevD','currY','currM','currD','landTax','loan','svcManual','moveManual','sellTotal','sellUnit','targetNet'];
-  var sb = null, cases = [], currentId = null;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var md = function (iso) { var d = new Date(iso); return d.toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric' }); };
+  function setVal(id, val) { var el = $(id); if (el) el.value = val == null ? '' : val; }
+  function grab(ids) { var f = {}; ids.forEach(function (id) { var el = $(id); if (el && el.value !== '') f[id] = el.value; }); return f; }
+  function forceReset(fn) { var oc = window.confirm; window.confirm = function () { return true; }; try { fn(); } finally { window.confirm = oc; } }
 
+  // ---- 三個分頁各自怎麼收、怎麼填回 ----
+  var PANES = {
+    seller: {
+      name: '賣方實拿',
+      ids: ['totalArea','parkArea','parkPrice','buyPrice','buyCost','prevY','prevM','prevD','currY','currM','currD','landTax','loan','svcManual','moveManual','sellTotal','sellUnit','targetNet'],
+      snap: function (d) { d.svcMode = svcMode; d.moveMode = moveMode; d.selfUse = !!selfUse; d.lastEdited = lastEditedPrice; },
+      reset: function () { forceReset(resetAll); },
+      restore: function (d) {
+        var f = d.f || {};
+        ['totalArea','parkArea','parkPrice','buyPrice','buyCost','landTax','loan','svcManual','moveManual','sellTotal','sellUnit','targetNet'].forEach(function (id) { setVal(id, f[id]); });
+        document.querySelectorAll('.tab-pane[data-pane="seller"] input.linked').forEach(function (el) { el.classList.remove('linked'); });
+        ['prev', 'curr'].forEach(function (p) {
+          setVal(p + 'Y', f[p + 'Y']); setVal(p + 'M', f[p + 'M']);
+          if (f[p + 'Y'] && f[p + 'M']) onDateChange(p);
+          setVal(p + 'D', f[p + 'D']);
+        });
+        if (!f.currY && typeof setCurrDateToday === 'function') setCurrDateToday();
+        if (!!selfUse !== !!d.selfUse) toggleSelfUse();
+        setSvcMode(d.svcMode === 'manual' ? 'manual' : 'p4');
+        setMoveMode(['same', 'manual', 'cap3'].indexOf(d.moveMode) >= 0 ? d.moveMode : 'same');
+        lastEditedPrice = d.lastEdited || null;
+        if (lastEditedPrice === 'unit' && f.sellUnit) $('sellTotal').classList.add('linked');
+        else if (f.sellTotal && f.sellUnit) $('sellUnit').classList.add('linked');
+        recalc();
+        if (f.targetNet) reverseCalc(); else if ($('reverseOut')) $('reverseOut').style.display = 'none';
+      }
+    },
+    luxury: {
+      name: '豪宅稅／核實課稅',
+      ids: ['oc_price','oc_ping','oc_parkArea','oc_parkPrice','oc_buy','oc_buyFee','oc_sellHouse','oc_landArea','oc_landUnit','oc_landShare','oc_ratioPct','oc_svcManual','oc_landTax','oc_loan','oc_salSelf','oc_salSpouse','oc_kids','oc_kids6','oc_elders','oc_targetNet'],
+      snap: function (d) { d.ocMode = ocMode; d.ocSvc = ocSvc; d.ocPick = ocPick; d.mar = !!TXMAR.oc; },
+      reset: function () { forceReset(resetOldReal); },
+      restore: function (d) {
+        var f = d.f || {};
+        this.ids.forEach(function (id) { setVal(id, f[id]); });
+        setOcSvc(d.ocSvc === 'manual' ? 'manual' : 'p4');
+        setOcPick(['auto', 'real', 'lux'].indexOf(d.ocPick) >= 0 ? d.ocPick : 'auto');
+        setTxMar('oc', !!d.mar);
+        setOcMode(d.ocMode === 'ratio' ? 'ratio' : 'val');
+        if (f.oc_targetNet) reverseOldReal(); else if ($('oc_reverseOut')) $('oc_reverseOut').style.display = 'none';
+      }
+    },
+    oldinherit: {
+      name: '舊制繼承屋',
+      ids: ['oi_acqY','oi_acqM','oi_sellY','oi_sellM','oi_acqHouse','oi_price','oi_total','oi_ping','oi_parkArea','oi_parkPrice','oi_sellHouse','oi_landArea','oi_landUnit','oi_landShare','oi_ratioPct','oi_fee','oi_salSelf','oi_salSpouse','oi_kids','oi_kids6','oi_elders','oi_landTax','oi_loan','oi_targetNet'],
+      snap: function (d) { d.oiMode = oiMode; d.mar = !!oiMar; },
+      reset: function () { forceReset(resetOldInherit); },
+      restore: function (d) {
+        var f = d.f || {};
+        forceReset(resetOldInherit); // 先回到乾淨狀態（出售年月回預設）
+        this.ids.forEach(function (id) { if (f[id] != null) setVal(id, f[id]); });
+        setOiMar(!!d.mar);
+        setOiMode(['val', 'ratio', 'split'].indexOf(d.oiMode) >= 0 ? d.oiMode : 'val');
+        calcOldInherit();
+        if (!f.oi_targetNet) $('oi_reverseOut').style.display = 'none';
+      }
+    }
+  };
+  Object.keys(PANES).forEach(function (k) { PANES[k].key = k; PANES[k].cases = []; PANES[k].currentId = null; });
+
+  var sb = null;
   function loadScript(src) { return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); }
 
   var toastT;
@@ -3262,149 +3506,126 @@ function printForClient() {
     t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, undo ? 6000 : 2200);
   }
 
-  function mountBar(html) {
-    var bar = $('mineBar');
+  function mountBar(P, html) {
+    var id = 'mineBar-' + P.key, bar = $(id);
     if (!bar) {
-      var pane = document.querySelector('.tab-pane[data-pane="seller"] .card');
-      var head = pane && pane.querySelector('.section-header-row');
+      var card = document.querySelector('.tab-pane[data-pane="' + P.key + '"] .card');
+      var head = card && card.querySelector('.section-header-row');
       if (!head) return null;
-      bar = document.createElement('div'); bar.id = 'mineBar';
+      bar = document.createElement('div'); bar.id = id; bar.className = 'mine-bar';
       head.insertAdjacentElement('afterend', bar);
     }
     bar.innerHTML = html;
     return bar;
   }
-
-  function msg(t, isErr) { var m = $('mbMsg'); if (m) { m.textContent = t || ''; m.classList.toggle('err', !!isErr); } }
-
-  // ---- 把畫面上的數字收起來 / 填回去 ----
-  function snapshot() {
-    var d = { v: 1, f: {} };
-    FIELDS.forEach(function (id) { var el = $(id); if (el && el.value !== '') d.f[id] = el.value; });
-    d.svcMode = typeof svcMode !== 'undefined' ? svcMode : 'p4';
-    d.moveMode = typeof moveMode !== 'undefined' ? moveMode : 'same';
-    d.selfUse = typeof selfUse !== 'undefined' ? !!selfUse : false;
-    d.lastEdited = typeof lastEditedPrice !== 'undefined' ? lastEditedPrice : null;
-    return d;
-  }
-  function setVal(id, val) { var el = $(id); if (el) el.value = val == null ? '' : val; }
-  function restore(d) {
-    var f = (d && d.f) || {};
-    ['totalArea','parkArea','parkPrice','buyPrice','buyCost','landTax','loan','svcManual','moveManual','sellTotal','sellUnit','targetNet'].forEach(function (id) { setVal(id, f[id]); });
-    document.querySelectorAll('.tab-pane[data-pane="seller"] input.linked').forEach(function (el) { el.classList.remove('linked'); });
-    ['prev', 'curr'].forEach(function (p) {
-      setVal(p + 'Y', f[p + 'Y']); setVal(p + 'M', f[p + 'M']);
-      if (f[p + 'Y'] && f[p + 'M']) onDateChange(p);
-      setVal(p + 'D', f[p + 'D']);
-    });
-    if (!f.currY && typeof setCurrDateToday === 'function') setCurrDateToday();
-    if (!!selfUse !== !!d.selfUse) toggleSelfUse();
-    setSvcMode(d.svcMode === 'manual' ? 'manual' : 'p4');
-    setMoveMode(['same', 'manual', 'cap3'].indexOf(d.moveMode) >= 0 ? d.moveMode : 'same');
-    lastEditedPrice = d.lastEdited || null;
-    if (lastEditedPrice === 'unit' && f.sellUnit) $('sellTotal').classList.add('linked');
-    else if (f.sellTotal && f.sellUnit) $('sellUnit').classList.add('linked');
-    recalc();
-    if (f.targetNet && typeof reverseCalc === 'function') reverseCalc();
-    else if ($('reverseOut')) $('reverseOut').style.display = 'none';
-  }
+  function el(P, part) { return $('mb' + part + '-' + P.key); }
+  function msg(P, t, isErr) { var m = el(P, 'Msg'); if (m) { m.textContent = t || ''; m.classList.toggle('err', !!isErr); } }
+  function snapshot(P) { var d = { v: 1, f: grab(P.ids) }; P.snap(d); return d; }
 
   // ---- 畫面 ----
   function renderLogin(note) {
-    var bar = mountBar(
-      '<div class="mb-title"><b>💾 我的案子</b> <small>🔒 只有你登入後看得到</small></div>' +
-      (note ? '<div class="mb-msg err">' + esc(note) + '</div>' : '') +
-      '<div data-line-login data-redirect="/?mine=1" data-note="off"></div>');
-    if (!bar) return;
+    var first = true;
+    Object.keys(PANES).forEach(function (k) {
+      mountBar(PANES[k],
+        '<div class="mb-title"><b>💾 我的案子</b> <small>🔒 只有你登入後看得到</small></div>' +
+        (note ? '<div class="mb-msg err">' + esc(note) + '</div>' : '') +
+        (first ? '<div data-line-login data-redirect="/?mine=1" data-note="off"></div>' : '<div class="mb-msg">到「賣方實拿速算」那頁按 LINE 登入，三頁都會一起開。</div>'));
+      first = false;
+    });
     if (!document.querySelector('meta[name="line-login"]')) { var m = document.createElement('meta'); m.name = 'line-login'; m.content = 'on'; document.head.appendChild(m); }
     if (!document.querySelector('script[src*="line-login.js"]')) loadScript('https://hub.cathome.tw/line-login.js');
   }
 
-  function renderBar() {
-    var opts = '<option value="">📂 讀取已存的案子（' + cases.length + ' 筆）</option>' + cases.map(function (c) {
-      return '<option value="' + c.id + '"' + (c.id === currentId ? ' selected' : '') + '>' + esc(c.title) + (c.address ? '｜' + esc(c.address) : '') + '｜' + md(c.updated_at) + '</option>';
+  function renderBar(P) {
+    var k = P.key;
+    var opts = '<option value="">📂 讀取已存的案子（' + P.cases.length + ' 筆）</option>' + P.cases.map(function (c) {
+      return '<option value="' + c.id + '"' + (c.id === P.currentId ? ' selected' : '') + '>' + esc(c.title) + (c.address ? '｜' + esc(c.address) : '') + '｜' + md(c.updated_at) + '</option>';
     }).join('');
-    var cur = cases.find(function (c) { return c.id === currentId; });
-    mountBar(
+    var cur = P.cases.find(function (c) { return c.id === P.currentId; });
+    mountBar(P,
       '<div class="mb-title"><b>💾 我的案子</b> <small>🔒 只有你看得到</small></div>' +
       '<div class="mb-row">' +
-        '<input id="mbTitle" maxlength="80" placeholder="誰的案子（例：王先生 龍岡）" value="' + esc(cur ? cur.title : '') + '">' +
-        '<input id="mbAddr" maxlength="120" placeholder="地址（選填）" value="' + esc(cur ? cur.address || '' : '') + '">' +
-        '<button type="button" class="pri" id="mbSave">' + (cur ? '💾 更新' : '💾 儲存') + '</button>' +
+        '<input id="mbTitle-' + k + '" maxlength="80" placeholder="誰的案子（例：王先生 龍岡）" value="' + esc(cur ? cur.title : '') + '">' +
+        '<input id="mbAddr-' + k + '" maxlength="120" placeholder="地址（選填）" value="' + esc(cur ? cur.address || '' : '') + '">' +
+        '<button type="button" class="pri" id="mbSave-' + k + '">' + (cur ? '💾 更新' : '💾 儲存') + '</button>' +
       '</div>' +
       '<div class="mb-row2">' +
-        '<select id="mbList">' + opts + '</select>' +
-        '<button type="button" id="mbNew" title="清空畫面，開一個新案子">＋ 新案</button>' +
-        '<button type="button" id="mbDel" title="刪除目前讀取的案子"' + (cur ? '' : ' disabled') + '>🗑</button>' +
+        '<select id="mbList-' + k + '">' + opts + '</select>' +
+        '<button type="button" id="mbNew-' + k + '" title="清空這頁，開一個新案子">＋ 新案</button>' +
+        '<button type="button" id="mbDel-' + k + '" title="刪除目前讀取的案子"' + (cur ? '' : ' disabled') + '>🗑</button>' +
       '</div>' +
-      '<div class="mb-msg" id="mbMsg">' + (cur ? '目前是「' + esc(cur.title) + '」，改完按「更新」就會存回去。' : '數字填好 → 打案名 → 按儲存。') + '</div>');
-    $('mbSave').onclick = save;
-    $('mbList').onchange = function () { pick(this.value); };
-    $('mbNew').onclick = newCase;
-    $('mbDel').onclick = del;
+      '<div class="mb-msg" id="mbMsg-' + k + '">' + (cur ? '目前是「' + esc(cur.title) + '」，改完按「更新」就會存回去。' : '數字填好 → 打案名 → 按儲存。') + '</div>');
+    el(P, 'Save').onclick = function () { save(P); };
+    el(P, 'List').onchange = function () { pick(P, this.value); };
+    el(P, 'New').onclick = function () { newCase(P); };
+    el(P, 'Del').onclick = function () { del(P); };
   }
 
-  async function refreshList() {
-    var r = await sb.from('calc_cases').select('id,title,address,data,updated_at').eq('pane', 'seller').order('updated_at', { ascending: false }).limit(500);
+  async function refreshAll() {
+    var r = await sb.from('calc_cases').select('id,title,address,pane,data,updated_at').order('updated_at', { ascending: false }).limit(1000);
     if (r.error) throw r.error;
-    cases = r.data || [];
+    Object.keys(PANES).forEach(function (k) { PANES[k].cases = (r.data || []).filter(function (c) { return c.pane === k; }); });
+  }
+  async function refresh(P) {
+    var r = await sb.from('calc_cases').select('id,title,address,pane,data,updated_at').eq('pane', P.key).order('updated_at', { ascending: false }).limit(500);
+    if (r.error) throw r.error;
+    P.cases = r.data || [];
   }
 
-  async function save() {
-    var title = $('mbTitle').value.trim(), address = $('mbAddr').value.trim();
-    if (!title) { msg('先打「誰的案子」再存。', true); $('mbTitle').focus(); return; }
-    var btn = $('mbSave'); btn.disabled = true;
+  async function save(P) {
+    var title = el(P, 'Title').value.trim(), address = el(P, 'Addr').value.trim();
+    if (!title) { msg(P, '先打「誰的案子」再存。', true); el(P, 'Title').focus(); return; }
+    var btn = el(P, 'Save'); btn.disabled = true;
     try {
-      var row = { title: title, address: address || null, pane: 'seller', data: snapshot() };
-      var r = currentId
-        ? await sb.from('calc_cases').update(row).eq('id', currentId).select('id,title,address,data,updated_at').single()
-        : await sb.from('calc_cases').insert(row).select('id,title,address,data,updated_at').single();
+      var row = { title: title, address: address || null, pane: P.key, data: snapshot(P) };
+      var r = P.currentId
+        ? await sb.from('calc_cases').update(row).eq('id', P.currentId).select('id,title,address,pane,data,updated_at').single()
+        : await sb.from('calc_cases').insert(row).select('id,title,address,pane,data,updated_at').single();
       if (r.error) throw r.error;
       // 讀回比對：案名、地址要一字不差
       if (r.data.title !== title || (r.data.address || '') !== address) throw new Error('存進去的字跟畫面不一樣，請再按一次');
-      currentId = r.data.id;
-      await refreshList(); renderBar();
+      P.currentId = r.data.id;
+      await refresh(P); renderBar(P);
       toast('已存好：「' + title + '」');
-    } catch (e) { btn.disabled = false; fail(e, '存檔失敗'); }
+    } catch (e) { btn.disabled = false; fail(P, e, '存檔失敗'); }
   }
 
-  function pick(id) {
-    var c = cases.find(function (x) { return x.id === id; });
+  function pick(P, id) {
+    var c = P.cases.find(function (x) { return x.id === id; });
     if (!c) return;
-    currentId = c.id; restore(c.data); renderBar();
+    P.currentId = c.id; P.restore(c.data || {}); renderBar(P);
     toast('已讀取：「' + c.title + '」');
   }
 
-  function newCase() {
-    if (!confirm('清空畫面、開一個新案子？（已存的案子不會被刪）')) return;
-    var oc = window.confirm; window.confirm = function () { return true; };
-    try { resetAll(); } finally { window.confirm = oc; }
-    currentId = null; renderBar();
+  function newCase(P) {
+    if (!confirm('清空這頁、開一個新案子？（已存的案子不會被刪）')) return;
+    P.reset();
+    P.currentId = null; renderBar(P);
   }
 
-  async function del() {
-    var c = cases.find(function (x) { return x.id === currentId; });
+  async function del(P) {
+    var c = P.cases.find(function (x) { return x.id === P.currentId; });
     if (!c) return;
-    if (!confirm('刪除「' + c.title + '」？（5 秒內可以按復原）')) return;
+    if (!confirm('刪除「' + c.title + '」？（6 秒內可以按復原）')) return;
     try {
       var r = await sb.from('calc_cases').delete().eq('id', c.id);
       if (r.error) throw r.error;
-      currentId = null; await refreshList(); renderBar();
+      P.currentId = null; await refresh(P); renderBar(P);
       toast('已刪除「' + c.title + '」', async function () {
-        var back = await sb.from('calc_cases').insert({ id: c.id, title: c.title, address: c.address, pane: 'seller', data: c.data }).select('id').single();
+        var back = await sb.from('calc_cases').insert({ id: c.id, title: c.title, address: c.address, pane: P.key, data: c.data }).select('id').single();
         if (back.error) { toast('復原失敗：' + back.error.message); return; }
-        currentId = c.id; await refreshList(); renderBar(); toast('已復原「' + c.title + '」');
+        P.currentId = c.id; await refresh(P); renderBar(P); toast('已復原「' + c.title + '」');
       });
-    } catch (e) { fail(e, '刪除失敗'); }
+    } catch (e) { fail(P, e, '刪除失敗'); }
   }
 
-  async function fail(e, what) {
+  async function fail(P, e, what) {
     var m = (e && e.message) || String(e);
     if (/JWT|invalid claim|session|expired/i.test(m)) {
       try { await sb.auth.signOut({ scope: 'local' }); } catch (e2) {}
       renderLogin('登入過期了，請重新登入。'); return;
     }
-    msg(what + '：' + m, true);
+    msg(P, what + '：' + m, true);
   }
 
   async function boot() {
@@ -3416,15 +3637,16 @@ function printForClient() {
       var ok = await sb.rpc('has_system_access', { p_email: s.user.email, p_system: SLUG });
       if (ok.error) throw ok.error;
       if (!ok.data) { if (wantMine) renderLogin('這個帳號沒有開通「我的案子」。'); return; }
-      await refreshList(); renderBar();
+      await refreshAll();
+      Object.keys(PANES).forEach(function (k) { renderBar(PANES[k]); });
       var want = params.get('case');
-      if (want) pick(want);
+      if (want) Object.keys(PANES).forEach(function (k) { if (PANES[k].cases.some(function (c) { return c.id === want; })) pick(PANES[k], want); });
     } catch (e) {
-      if (wantMine) { mountBar('<div class="mb-title">💾 我的案子</div><div class="mb-msg err" id="mbMsg"></div>'); fail(e, '讀取失敗'); }
+      if (wantMine) { var P = PANES.seller; mountBar(P, '<div class="mb-title"><b>💾 我的案子</b></div><div class="mb-msg err" id="mbMsg-seller"></div>'); fail(P, e, '讀取失敗'); }
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  window.__mineCases = { snapshot: snapshot, restore: restore }; // 測試用
+  window.__mineCases = { panes: PANES, snapshot: snapshot }; // 測試用
 })();
 </script>
 <!-- ===== /我的案子 ===== -->
